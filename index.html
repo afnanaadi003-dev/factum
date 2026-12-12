@@ -1,0 +1,2753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Factum AI — Personalized AI Learning & Research</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-slate-top: #93A6B8;
+      --bg-slate-mid: #8297AA;
+      --bg-slate-bot: #6E8499;
+      --charcoal: #1E252D;
+      --charcoal-hover: #13181E;
+      --glass-light: rgba(255, 255, 255, 0.34);
+      --glass-medium: rgba(255, 255, 255, 0.22);
+      --glass-sidebar: rgba(226, 233, 240, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 65% 22%, rgba(224, 235, 245, 0.45) 0%, transparent 45%),
+                  linear-gradient(145deg, #98ABB9 0%, #8397A9 48%, #6B8196 100%);
+      color: #1A222B;
+      overflow-x: hidden;
+    }
+
+    /* Frosted Glass Utilities */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      box-shadow: 0 12px 36px rgba(24, 36, 52, 0.10);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.32);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.46);
+      box-shadow: 0 8px 24px rgba(20, 32, 46, 0.07);
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.46);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(20, 32, 46, 0.12);
+    }
+
+    .glass-sidebar {
+      background: rgba(226, 233, 240, 0.78);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-right: 1px solid rgba(255, 255, 255, 0.52);
+    }
+
+    .glass-composer {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 14px 36px rgba(23, 35, 50, 0.14);
+    }
+
+    .btn-charcoal {
+      background: linear-gradient(180deg, #27303A 0%, #192028 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 20px rgba(17, 23, 30, 0.26);
+      transition: all 0.2s ease;
+    }
+
+    .btn-charcoal:hover {
+      background: linear-gradient(180deg, #313C48 0%, #1E2630 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(17, 23, 30, 0.34);
+    }
+
+    .btn-white-pill {
+      background: rgba(255, 255, 255, 0.92);
+      color: #1C242D;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 14px rgba(24, 36, 52, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    .btn-white-pill:hover {
+      background: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(24, 36, 52, 0.13);
+    }
+
+    /* Ambient Glowing Rings & Avatar Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      50% { transform: scale(1.06); opacity: 0.35; }
+      100% { transform: scale(0.95); opacity: 0.75; }
+    }
+
+    @keyframes speakWave {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+
+    .avatar-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    .halo-pulse {
+      animation: pulseRing 3.6s ease-in-out infinite;
+    }
+
+    .speaking-bar {
+      animation: speakWave 0.6s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.38);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .code-font {
+      font-family: 'JetBrains Mono', monospace;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-slate-800 selection:text-white">
+
+  <!-- Hidden File Inputs for Real Multimodal Uploads -->
+  <input type="file" id="hiddenFileInput" class="hidden" multiple onchange="handleRealFileUpload(event)" />
+
+  <!-- Toast Notification Banner -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Main App Shell -->
+  <div id="appRoot" class="min-h-screen w-full flex flex-col">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: MAIN HOME & AI CHAT WORKSPACE (Screens 1 & 2)                 -->
+    <!-- ===================================================================== -->
+    <div id="view-chat" class="flex-1 flex min-h-screen relative">
+      
+      <!-- Mobile Sidebar Backdrop -->
+      <div id="mobileSidebarBackdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-900/30 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+      <!-- Left Navigation Sidebar -->
+      <aside id="mainSidebar" class="glass-sidebar w-64 shrink-0 flex flex-col justify-between p-4 fixed lg:static inset-y-0 left-0 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+        <div class="flex flex-col gap-3">
+          <!-- Brand Header -->
+          <div class="flex items-center justify-between px-1 pt-1 pb-2">
+            <button onclick="navigateTo('chat'); resetToHero()" class="flex items-center gap-2.5 text-left group">
+              <div class="w-9 h-9 rounded-xl btn-charcoal flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                <svg class="w-5 h-5 text-sky-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <path d="M6 4h12M6 12h9M6 4v16" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="text-lg font-bold tracking-tight text-slate-900">Factum AI</span>
+            </button>
+            <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-600 hover:bg-white/50">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <!-- + New Chat Button -->
+          <button onclick="createNewChat()" class="btn-white-pill w-full py-2.5 px-4 rounded-xl font-medium text-sm flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+            <span>New Chat</span>
+          </button>
+
+          <!-- Search Chat Input -->
+          <div class="relative">
+            <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+            </svg>
+            <input id="sidebarSearchInput" type="text" oninput="filterChatHistory(this.value)" placeholder="Search Chat"
+              class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-400/25 border border-white/30 text-sm text-slate-800 placeholder-slate-600 focus:outline-none focus:bg-white/55 transition-all" />
+          </div>
+
+          <!-- Primary Platform Navigation -->
+          <div class="mt-2 space-y-1">
+            <div class="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Workspace</div>
+            
+            <button onclick="navigateTo('teachers')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-white/55 transition-colors">
+              <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                Choose Teacher
+              </span>
+              <span id="sidebarTeacherBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-white/70 text-slate-700 font-semibold">Sarah J.</span>
+            </button>
+
+            <button onclick="navigateTo('create-course')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-white/55 transition-colors">
+              <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <span>Course Creation</span>
+            </button>
+
+            <button onclick="navigateTo('courses')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-white/55 transition-colors">
+              <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                Library & Courses
+              </span>
+              <span id="courseCountBadge" class="text-[11px] px-1.5 py-0.5 rounded-md bg-slate-800/10 text-slate-700 font-semibold">2</span>
+            </button>
+
+            <button onclick="openClassroom('Photosynthesis & Energy Conversion')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-white/55 transition-colors">
+              <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              <span>AI Whiteboard Room</span>
+            </button>
+
+            <button onclick="openMemoryModal()" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-white/55 transition-colors">
+              <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              <span>Memory & Files</span>
+            </button>
+          </div>
+
+          <!-- Recents History List -->
+          <div class="mt-2 flex-1 overflow-y-auto max-h-56 pr-1">
+            <div class="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              <span>Recents</span>
+            </div>
+            <div id="recentChatsList" class="space-y-1 mt-1">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="pt-3 border-t border-white/40 flex flex-col gap-2.5">
+          <button onclick="openUpgradeModal()" class="btn-charcoal w-full py-2.5 rounded-xl text-sm font-semibold tracking-wide">
+            Upgrade
+          </button>
+          <button onclick="openProfileModal()" class="flex items-center gap-2.5 px-2 py-1.5 rounded-xl hover:bg-white/50 transition-colors text-left">
+            <div class="w-8 h-8 rounded-full bg-slate-700 text-white flex items-center justify-center text-xs font-bold shadow-xs">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+            </div>
+            <div class="overflow-hidden">
+              <div id="userProfileName" class="text-xs font-semibold text-slate-800 truncate">User Profile / Login</div>
+              <div class="text-[10px] text-slate-500">Factum Scholar Tier</div>
+            </div>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace Canvas -->
+      <main class="flex-1 flex flex-col min-w-0 relative overflow-hidden">
+        
+        <!-- Top Mobile & Quick Action Header -->
+        <header class="flex items-center justify-between px-4 sm:px-8 pt-4 pb-2 z-20">
+          <div class="flex items-center gap-3">
+            <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl glass-card text-slate-800">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+            </button>
+            <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel text-xs font-medium text-slate-700">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>Active Guide: <strong id="headerActiveTeacher" class="text-slate-900">Sarah J.</strong></span>
+              <button onclick="navigateTo('teachers')" class="ml-1 underline text-slate-800 hover:text-black font-semibold">Change</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="navigateTo('create-course')" class="glass-card px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-800 flex items-center gap-1.5">
+              <span>+ Create Course</span>
+            </button>
+            <button onclick="navigateTo('courses')" class="glass-card px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-800 flex items-center gap-1.5">
+              <span>Generated Courses</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Center Scrollable Content Area (Hero OR Active Chat Thread) -->
+        <div id="chatScrollArea" class="flex-1 overflow-y-auto px-4 sm:px-8 pb-44 flex flex-col items-center">
+          
+          <!-- HERO STATE (Screen 1) -->
+          <div id="heroSection" class="w-full max-w-4xl my-auto pt-4 pb-6 flex flex-col items-center text-center relative">
+            
+            <!-- Top Row: Headline & Floating Teacher Avatar Portrait -->
+            <div class="w-full flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10 mb-7">
+              <div class="flex flex-col items-center md:items-center">
+                <!-- Curved Sparkle Subtitle -->
+                <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-white/40 bg-white/15 text-white/95 text-sm italic font-medium mb-3 shadow-xs">
+                  <span>✦</span>
+                  <span>Meet Your AI Teacher</span>
+                  <span>✦</span>
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-bold text-white tracking-tight leading-[1.15] drop-shadow-sm">
+                  Personalized AI<br/>Learning & Research
+                </h1>
+              </div>
+
+              <!-- Teacher Portrait Halo Card -->
+              <div class="flex flex-col items-center avatar-float">
+                <div onclick="navigateTo('teachers')" title="Click to switch AI Teacher" class="cursor-pointer relative w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1.5 bg-gradient-to-b from-white/75 to-white/25 shadow-xl flex items-center justify-center group">
+                  <div class="absolute inset-0 rounded-full bg-white/30 blur-md halo-pulse -z-10"></div>
+                  <div id="heroTeacherAvatar" class="w-full h-full rounded-full overflow-hidden bg-slate-200 flex items-center justify-center">
+                    <!-- Dynamic SVG Portrait injected here -->
+                  </div>
+                  <span class="absolute -bottom-1 right-1 bg-slate-900 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full shadow-md opacity-95 group-hover:scale-105 transition-transform">
+                    Switch
+                  </span>
+                </div>
+                <span class="mt-2.5 text-xs sm:text-sm font-medium text-slate-900/90">Your Dedicated AI Guide</span>
+              </div>
+            </div>
+
+            <!-- 4 Interactive Learning Mode Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 w-full mb-7">
+              <button onclick="selectModePrompt('Talk & Learn', 'Let’s have an interactive voice conversation about how quantum computers work.')" class="glass-card rounded-2xl p-4 text-left flex flex-col justify-between group">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-semibold text-sm text-slate-900">Talk & Learn</span>
+                  <span class="text-base">🎙️</span>
+                </div>
+                <span class="text-xs text-slate-700">(Natural Conversation)</span>
+              </button>
+
+              <button onclick="selectModePrompt('Explain & Understand', 'Explain Photosynthesis step-by-step with a graph on the whiteboard.')" class="glass-card rounded-2xl p-4 text-left flex flex-col justify-between group">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-semibold text-sm text-slate-900">Explain & Understand</span>
+                  <span class="text-base">📚</span>
+                </div>
+                <span class="text-xs text-slate-700">(Clear step-by-step)</span>
+              </button>
+
+              <button onclick="selectModePrompt('Practice & Improve', 'Quiz me on Wave-Particle Duality and check my understanding step by step.')" class="glass-card rounded-2xl p-4 text-left flex flex-col justify-between group">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-semibold text-sm text-slate-900">Practice & Improve</span>
+                  <span class="text-base">⚙️</span>
+                </div>
+                <span class="text-xs text-slate-700">(Learn By Doing)</span>
+              </button>
+
+              <button onclick="navigateTo('create-course')" class="glass-card rounded-2xl p-4 text-left flex flex-col justify-between group">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-semibold text-sm text-slate-900">Create & Build</span>
+                  <span class="text-base">🖥️</span>
+                </div>
+                <span class="text-xs text-slate-700">(Projects, Code, Slides)</span>
+              </button>
+            </div>
+
+            <!-- Suggested Quick Prompts & Primary "Talk To Avatar" CTA -->
+            <div class="flex flex-col items-center gap-3 mt-1">
+              <div class="flex flex-wrap items-center justify-center gap-2">
+                <button onclick="runQuickPrompt('Explain Photosynthesis')" class="btn-white-pill px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-800 shadow-sm">
+                  Explain Photosynthesis
+                </button>
+                <button onclick="loadSamplePdfAndAsk()" class="btn-white-pill px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-800 shadow-sm">
+                  Summarize Chapter 6 - Photosynthesis.pdf
+                </button>
+                <button onclick="runQuickPrompt('Explain Quantum Superposition with Wave Function Graph')" class="btn-white-pill px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-800 shadow-sm">
+                  Quantum Superposition Graph
+                </button>
+              </div>
+
+              <button onclick="openClassroom(currentTopic || 'Photosynthesis & Energy Conversion')" class="btn-charcoal px-8 py-3 rounded-2xl text-sm font-semibold flex items-center gap-2.5 mt-1">
+                <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                <span>Talk To Avatar</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ACTIVE CHAT THREAD (Screen 2) -->
+          <div id="activeChatThread" class="hidden w-full max-w-3xl pt-4 space-y-5">
+            <!-- Messages rendered dynamically here -->
+          </div>
+
+        </div>
+
+        <!-- Bottom Floating Composer & Attachment Menu (Screens 1, 2, 3) -->
+        <div class="absolute bottom-0 inset-x-0 p-4 sm:px-8 pb-5 bg-gradient-to-t from-[#758B9F]/90 via-[#758B9F]/40 to-transparent pointer-events-none z-20">
+          <div class="max-w-3xl mx-auto relative pointer-events-auto">
+            
+            <!-- Multi-Format Attachment Popover (Screen 3) -->
+            <div id="attachmentMenuPopover" class="hidden absolute bottom-full left-0 mb-3 bg-white/95 backdrop-blur-xl rounded-2xl p-3 shadow-2xl border border-white w-72 sm:w-80 z-30">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-2 pb-2">Upload Knowledge & Media</div>
+              <div class="grid grid-cols-4 gap-2 text-center">
+                <button onclick="triggerFilePicker('audio/*')" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-slate-100 transition-colors">
+                  <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">🎙️</div>
+                  <span class="text-[11px] font-medium text-slate-700">Audio</span>
+                </button>
+                <button onclick="triggerFilePicker('image/*')" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-slate-100 transition-colors">
+                  <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">🖼️</div>
+                  <span class="text-[11px] font-medium text-slate-700">Image</span>
+                </button>
+                <button onclick="triggerFilePicker('.pdf,.txt,.md')" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-slate-100 transition-colors">
+                  <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center font-bold text-[10px]">PDF</div>
+                  <span class="text-[11px] font-medium text-slate-700">PDF</span>
+                </button>
+                <button onclick="simulateCameraCapture()" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-slate-100 transition-colors">
+                  <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">📷</div>
+                  <span class="text-[11px] font-medium text-slate-700">Camera</span>
+                </button>
+                <button onclick="triggerFilePicker('video/*')" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-slate-100 transition-colors">
+                  <div class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">🎬</div>
+                  <span class="text-[11px] font-medium text-slate-700">Video</span>
+                </button>
+                <button onclick="triggerFilePicker('.js,.py,.html,.cpp,.json,.ts')" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-slate-100 transition-colors">
+                  <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center font-mono text-xs">&lt;/&gt;</div>
+                  <span class="text-[11px] font-medium text-slate-700">Code</span>
+                </button>
+                <button onclick="triggerFilePicker('.doc,.docx,.pdf,.txt')" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-slate-100 transition-colors">
+                  <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center">📄</div>
+                  <span class="text-[11px] font-medium text-slate-700">Docs</span>
+                </button>
+                <button onclick="triggerFilePicker('*/*')" class="flex flex-col items-center gap-1 p-2 rounded-xl hover:bg-slate-100 transition-colors">
+                  <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">📁</div>
+                  <span class="text-[11px] font-medium text-slate-700">All Files</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Staged Attachments Preview Bar -->
+            <div id="stagedFilesBar" class="hidden flex-wrap gap-2 mb-2 px-1"></div>
+
+            <!-- Main Input Box -->
+            <div class="glass-composer rounded-2xl p-3 flex flex-col gap-2">
+              <textarea id="chatInput" rows="1" onkeydown="handleChatKeydown(event)"
+                placeholder="Ask Factum anything, or upload documents, video, and images..."
+                class="w-full bg-transparent resize-none border-0 text-sm sm:text-base text-slate-800 placeholder-slate-400 focus:outline-none px-1.5 pt-0.5 max-h-32"></textarea>
+
+              <div class="flex items-center justify-between pt-1">
+                <!-- Left + Upload Button -->
+                <div class="flex items-center gap-2">
+                  <button id="plusMenuBtn" onclick="toggleAttachmentMenu()" title="Attach Documents, Video, Images, Code"
+                    class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-semibold text-lg transition-colors">
+                    +
+                  </button>
+                  <button onclick="openClassroom(currentTopic || 'Interactive AI Lesson')" title="Switch to Live Video Teacher"
+                    class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition-colors">
+                    <span>📹 Video Teacher</span>
+                  </button>
+                </div>
+
+                <!-- Right Voice & Send Controls -->
+                <div class="flex items-center gap-2">
+                  <button id="voiceOptionBtn" onclick="toggleVoiceDictation()"
+                    class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium flex items-center gap-1.5 transition-colors">
+                    <svg class="w-3.5 h-3.5 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+                    <span id="voiceOptionLabel">Voice Option</span>
+                  </button>
+
+                  <button onclick="openClassroom(currentTopic || 'Voice & Whiteboard Session')"
+                    class="hidden sm:inline-flex px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition-colors">
+                    Voice Text Chat
+                  </button>
+
+                  <button onclick="sendChatMessage()"
+                    class="px-4 py-1.5 rounded-xl bg-[#7F94A8] hover:bg-[#1E252D] text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs">
+                    Send
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: LIVE AI TEACHER VIDEO & WHITEBOARD CLASSROOM (Screens 3 & 4)  -->
+    <!-- ===================================================================== -->
+    <div id="view-classroom" class="hidden flex-1 flex flex-col min-h-screen p-3 sm:p-5 gap-4">
+      
+      <!-- Top Classroom Status Header (Screen 4) -->
+      <header class="glass-panel rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl btn-charcoal flex items-center justify-center">
+            <svg class="w-5 h-5 text-sky-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M6 4h12M6 12h9M6 4v16" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-[11px] font-medium text-slate-600">Lesson Title</div>
+            <input id="classroomLessonTitle" type="text" value="Advanced Physics: Quantum Mechanics"
+              onchange="updateClassroomTopic(this.value)"
+              class="bg-transparent font-bold text-sm sm:text-base text-slate-900 focus:outline-none focus:underline w-56 sm:w-80" />
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="hidden md:flex flex-col items-end mr-2">
+            <span class="text-[10px] text-slate-600">Connection Status</span>
+            <span class="text-xs font-semibold text-slate-900 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+              Secure Connection
+            </span>
+          </div>
+
+          <button id="classroomMicBtn" onclick="toggleClassroomMic()" title="Toggle Microphone"
+            class="w-9 h-9 rounded-xl glass-card flex items-center justify-center text-slate-800">
+            🎙️
+          </button>
+          <button id="classroomCamBtn" onclick="toggleClassroomCam()" title="Toggle Avatar Camera"
+            class="w-9 h-9 rounded-xl glass-card flex items-center justify-center text-slate-800">
+            📹
+          </button>
+          <button onclick="navigateTo('teachers')" title="Switch AI Teacher"
+            class="w-9 h-9 rounded-xl glass-card flex items-center justify-center text-slate-800">
+            ⚙️
+          </button>
+          <button onclick="closeClassroom()" class="btn-charcoal px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">
+            Close Lesson
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Classroom Stage: AI Teacher + Interactive Whiteboard & Graph -->
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        
+        <!-- Left/Center Stage: AI Teacher Avatar + Digital Whiteboard (8 cols on lg) -->
+        <div class="lg:col-span-8 glass-panel rounded-3xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
+          
+          <!-- Top Teacher & Graph Mode Switcher -->
+          <div class="flex flex-wrap items-center justify-between gap-2 z-10 mb-3">
+            <div class="flex items-center gap-2.5 bg-white/55 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/60">
+              <div id="classroomMiniAvatar" class="w-7 h-7 rounded-full overflow-hidden"></div>
+              <span id="classroomTeacherName" class="text-xs font-bold text-slate-900">Sarah J. (AI Teacher)</span>
+              <div id="avatarVoiceVisualizer" class="flex items-end gap-0.5 h-3.5 ml-1">
+                <span class="w-1 h-2 bg-slate-800 rounded-full speaking-bar"></span>
+                <span class="w-1 h-3.5 bg-slate-800 rounded-full speaking-bar" style="animation-delay:0.15s"></span>
+                <span class="w-1 h-2.5 bg-slate-800 rounded-full speaking-bar" style="animation-delay:0.3s"></span>
+              </div>
+            </div>
+
+            <!-- Interactive Whiteboard Graph Presets -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button onclick="renderWhiteboardPreset('quantum')" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white shadow-xs">
+                Wave Function ψ(x)
+              </button>
+              <button onclick="renderWhiteboardPreset('photosynthesis')" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/75 hover:bg-white text-slate-800">
+                Photosynthesis Graph
+              </button>
+              <button onclick="renderWhiteboardPreset('neural')" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/75 hover:bg-white text-slate-800">
+                Loss Convergence
+              </button>
+              <button onclick="clearWhiteboardUserStrokes()" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-900">
+                Clear Ink
+              </button>
+            </div>
+          </div>
+
+          <!-- Split Classroom Visual: AI Teacher Avatar Stage + Modern AI Digital Whiteboard -->
+          <div class="flex-1 grid grid-cols-1 md:grid-cols-12 gap-4 items-center my-1">
+            
+            <!-- Animated AI Teacher Avatar Column -->
+            <div class="md:col-span-4 flex flex-col items-center justify-center relative py-2">
+              <div class="relative w-40 h-40 sm:w-48 sm:h-48 rounded-full p-2 bg-gradient-to-b from-white/70 to-white/20 shadow-2xl flex items-center justify-center">
+                <div class="absolute inset-0 rounded-full bg-sky-100/35 blur-xl halo-pulse -z-10"></div>
+                <div id="classroomLargeAvatar" class="w-full h-full rounded-full overflow-hidden"></div>
+              </div>
+              <div class="mt-3 px-3.5 py-1 rounded-full bg-slate-900/80 text-white text-xs font-medium flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Live Teaching & Annotating</span>
+              </div>
+            </div>
+
+            <!-- Modern AI Digital Whiteboard & Interactive Canvas (Screens 3 & 4) -->
+            <div class="md:col-span-8 bg-white/95 rounded-2xl border-2 border-white shadow-xl p-3 sm:p-4 flex flex-col justify-between h-full min-h-[290px]">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-2 mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span id="whiteboardHeaderTitle" class="ml-1 text-xs sm:text-sm font-bold text-slate-800">Modern AI Digital Whiteboard — Quantum Wave Function</span>
+                </div>
+                <span class="text-[11px] text-slate-500 font-medium">Draw directly on board ✍️</span>
+              </div>
+
+              <!-- Interactive Canvas + Formula Side Panel -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 flex-1 items-center">
+                <div class="sm:col-span-7 h-48 sm:h-56 relative rounded-xl bg-slate-50 border border-slate-200 overflow-hidden">
+                  <canvas id="whiteboardCanvas" class="w-full h-full cursor-crosshair block"></canvas>
+                </div>
+
+                <div class="sm:col-span-5 flex flex-col gap-2 text-left">
+                  <div class="p-2.5 rounded-xl bg-slate-100 border border-slate-200">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Equation & Model</div>
+                    <pre id="whiteboardCodeBlock" class="code-font text-[11px] text-slate-800 whitespace-pre-wrap leading-relaxed">ψ(x,t) = A·sin(kx - ωt)
+P(x) = |ψ(x)|²
+Superposition: |Ψ⟩ = α|0⟩ + β|1⟩</pre>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-100">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-sky-700 mb-0.5">Key Board Insight</div>
+                    <p id="whiteboardSummaryNote" class="text-[11px] text-slate-700 leading-snug">
+                      Notice how constructive interference peaks show highest probability density on the board graph.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Playback & Timeline Bar (Screen 4) -->
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/30">
+            <div class="flex items-center gap-2">
+              <button onclick="rewindClassroomLesson()" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-semibold flex items-center gap-1.5">
+                <span>↺ 5 min</span>
+              </button>
+              <button id="classroomSpeakBtn" onclick="speakCurrentTeacherCaption()" class="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white text-slate-900 text-xs font-semibold flex items-center gap-1.5">
+                <span>🔊 Read Aloud</span>
+              </button>
+            </div>
+            <div class="flex-1 mx-3 hidden sm:flex items-center gap-2">
+              <div class="h-1.5 flex-1 bg-white/40 rounded-full overflow-hidden">
+                <div id="classroomProgressBar" class="h-full bg-slate-900 w-2/3 rounded-full transition-all duration-500"></div>
+              </div>
+              <span class="text-xs font-semibold text-slate-900">To 1.37</span>
+            </div>
+            <div class="text-xs font-semibold text-slate-800 bg-white/50 px-3 py-1 rounded-full">
+              Interactive Board Ready
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Panel: Factum (Avatar Talking) Live Speech & Lesson Q&A (4 cols on lg) -->
+        <div class="lg:col-span-4 glass-panel rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-800">Factum (Avatar Talking)</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-950 font-semibold">Live Sync</span>
+            </div>
+
+            <!-- Speech Bubble Card (Screen 4) -->
+            <div class="bg-white/92 rounded-2xl p-4 shadow-md border border-white text-sm text-slate-800 leading-relaxed">
+              <p id="classroomAvatarCaption">
+                The superposition principle allows for multiple quantum states simultaneously, as shown in the wave function graph on the whiteboard. Ask me any question or upload a file to analyze it live!
+              </p>
+            </div>
+          </div>
+
+          <!-- Classroom Mini Interaction Log -->
+          <div id="classroomMiniLog" class="flex-1 overflow-y-auto max-h-60 space-y-2 pr-1 my-1">
+            <div class="text-xs text-slate-700 bg-white/35 rounded-xl p-2.5">
+              <strong>Tip:</strong> Try asking <em>"Graph quadratic equation y = x² - 4"</em> or <em>"Explain photosynthesis efficiency"</em>.
+            </div>
+          </div>
+
+          <!-- Classroom Upload Strip -->
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-white/30">
+            <button onclick="triggerFilePicker('image/*')" class="px-2.5 py-1 rounded-lg bg-white/60 hover:bg-white text-[11px] font-medium text-slate-800">🖼️ Image</button>
+            <button onclick="triggerFilePicker('.pdf,.txt')" class="px-2.5 py-1 rounded-lg bg-white/60 hover:bg-white text-[11px] font-medium text-slate-800">📄 PDF/Docs</button>
+            <button onclick="triggerFilePicker('video/*')" class="px-2.5 py-1 rounded-lg bg-white/60 hover:bg-white text-[11px] font-medium text-slate-800">🎬 Video</button>
+            <button onclick="triggerFilePicker('.py,.js,.cpp')" class="px-2.5 py-1 rounded-lg bg-white/60 hover:bg-white text-[11px] font-medium text-slate-800">&lt;/&gt; Code</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Classroom Ask Bar (Screen 4) -->
+      <div class="glass-composer rounded-2xl p-2.5 flex items-center gap-2 max-w-5xl w-full mx-auto">
+        <button onclick="triggerFilePicker('*/*')" class="w-9 h-9 rounded-xl btn-charcoal flex items-center justify-center text-lg font-bold shrink-0">+</button>
+        <input id="classroomInput" type="text" onkeydown="if(event.key==='Enter') sendClassroomQuestion()"
+          placeholder="Ask a question or command to update the whiteboard..."
+          class="flex-1 bg-transparent px-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none" />
+        <button onclick="toggleVoiceDictation('classroomInput')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+          <span>🎙️ Voice Text</span>
+        </button>
+        <button onclick="sendClassroomQuestion()" class="btn-charcoal px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold">
+          Send
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: CHOOSE YOUR AI TEACHER (Screen 9)                             -->
+    <!-- ===================================================================== -->
+    <div id="view-teachers" class="hidden flex-1 flex flex-col min-h-screen p-4 sm:p-6">
+      
+      <!-- Top Bar -->
+      <header class="glass-panel rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between mb-6">
+        <button onclick="navigateTo('chat')" class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl btn-charcoal flex items-center justify-center">
+            <svg class="w-4 h-4 text-sky-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 4h12M6 12h9M6 4v16" stroke-linecap="round"/></svg>
+          </div>
+          <span class="font-bold text-slate-900">Factum AI</span>
+        </button>
+
+        <span class="font-semibold text-sm sm:text-base text-slate-900">Choose Your AI Teacher</span>
+
+        <div class="flex items-center gap-3">
+          <button onclick="navigateTo('chat')" class="text-xs sm:text-sm font-medium text-slate-800 hover:underline">Skip</button>
+          <button onclick="confirmTeacherSelection()" class="btn-white-pill px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold">Continue</button>
+        </div>
+      </header>
+
+      <!-- Title & Age Group Filter Pills (Screen 9) -->
+      <div class="max-w-6xl w-full mx-auto flex flex-col items-center text-center mb-6">
+        <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-1.5">Choose Your AI Teacher</h1>
+        <p class="text-xs sm:text-sm text-white/90 mb-5">Select the AI Teacher that best matches your learning style.</p>
+
+        <div id="ageFilterGroup" class="flex flex-wrap items-center justify-center gap-2">
+          <button onclick="filterTeachersByAge('3-7', this)" class="age-pill px-4 py-1.5 rounded-xl text-xs font-semibold bg-white/25 text-white hover:bg-white/40 transition-all">Age: 3–7</button>
+          <button onclick="filterTeachersByAge('7-17', this)" class="age-pill px-4 py-1.5 rounded-xl text-xs font-semibold bg-white/25 text-white hover:bg-white/40 transition-all">Age: 7–17</button>
+          <button onclick="filterTeachersByAge('18-35', this)" class="age-pill px-4 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-900 shadow-md transition-all">Age: 18–35</button>
+          <button onclick="filterTeachersByAge('35-65+', this)" class="age-pill px-4 py-1.5 rounded-xl text-xs font-semibold bg-white/25 text-white hover:bg-white/40 transition-all">Age: 35–65+</button>
+        </div>
+      </div>
+
+      <!-- Featured Selected Teacher + Teacher Cards Grid -->
+      <div class="max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch flex-1">
+        
+        <!-- Left Featured Card (Sarah J. / Active Selection) -->
+        <div id="featuredTeacherCard" class="lg:col-span-4 glass-panel rounded-3xl p-6 border-2 border-white/80 flex flex-col items-center justify-between text-center shadow-2xl">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Right 6-Card Grid (David K., Maria L., Kenji T., Aisha A., Liam O., Elena R.) -->
+        <div id="teacherCardsGrid" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Bottom Back / Continue Bar -->
+      <div class="max-w-6xl w-full mx-auto flex items-center justify-center gap-3 mt-6 pb-2">
+        <button onclick="navigateTo('chat')" class="px-8 py-2.5 rounded-xl bg-white/25 hover:bg-white/40 text-white font-semibold text-sm transition-colors">
+          Back
+        </button>
+        <button onclick="confirmTeacherSelection()" class="btn-white-pill px-12 py-2.5 rounded-xl font-semibold text-sm shadow-lg">
+          Continue
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: COURSE CREATION STUDIO (Screen 5)                             -->
+    <!-- ===================================================================== -->
+    <div id="view-create-course" class="hidden flex-1 flex flex-col min-h-screen p-4 sm:p-6">
+      
+      <!-- Top Studio Header -->
+      <header class="glass-panel rounded-2xl px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div class="flex items-center gap-3">
+          <button onclick="navigateTo('chat')" class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-xl btn-charcoal flex items-center justify-center">
+              <svg class="w-4 h-4 text-sky-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 4h12M6 12h9M6 4v16" stroke-linecap="round"/></svg>
+            </div>
+            <span class="font-bold text-slate-900">Factum AI</span>
+          </button>
+          <span class="text-slate-400">|</span>
+          <span class="font-semibold text-sm sm:text-base text-slate-900">Course Creation</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="showToast('Course blueprint draft saved locally!')" class="glass-card px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-800">Save Draft</button>
+          <button onclick="openClassroom(document.getElementById('courseTitleInput').value)" class="glass-card px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-800">Preview</button>
+          <button onclick="startCourseGeneration()" class="btn-charcoal px-4 py-1.5 rounded-xl text-xs font-semibold">Generate Course</button>
+        </div>
+      </header>
+
+      <!-- Main Blueprint + AI Assistant Split -->
+      <div class="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1">
+        
+        <!-- Left Course Blueprint Builder (8 cols) -->
+        <div class="lg:col-span-8 glass-panel rounded-3xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">Course Blueprint</h2>
+                <p class="text-xs text-slate-700">Customize modules, lessons, notes, or generate an outline from a topic.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="courseTitleInput" type="text" value="Advanced Physics: Quantum Mechanics"
+                  class="px-3.5 py-1.5 rounded-xl bg-white/75 border border-white text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none w-60 sm:w-72" />
+                <button onclick="aiGenerateBlueprintOutline()" class="btn-charcoal px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap">
+                  ✨ AI Outline
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Module & Chapter Tree (Screen 5) -->
+            <div id="courseBlueprintTree" class="space-y-3 max-h-[430px] overflow-y-auto pr-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Add Chapter / Add Module Bar -->
+          <div class="mt-4 pt-3 border-t border-white/35 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <button onclick="addNewBlueprintChapter()" class="btn-white-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold">+ Add Chapter</button>
+              <button onclick="openClassroom(document.getElementById('courseTitleInput').value)" class="glass-card px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-800">Test Lesson on Whiteboard</button>
+            </div>
+            <span class="text-xs text-slate-700 font-medium">All lessons auto-include AI Whiteboard & Voice</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Factum AI Teacher Assistant & Reference Upload (4 cols) -->
+        <div class="lg:col-span-4 glass-panel rounded-3xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2.5">
+              <div id="studioTeacherAvatar" class="w-9 h-9 rounded-full overflow-hidden border border-white"></div>
+              <span class="font-bold text-sm text-slate-900">Factum AI Teacher Assistant</span>
+            </div>
+
+            <div class="bg-white/90 rounded-2xl p-3.5 text-xs text-slate-800 leading-relaxed shadow-sm">
+              <p id="studioAssistantBubble">
+                <strong>Factum AI Teacher:</strong> I've analyzed your references for Module 1. Key concepts detected include superposition and probability density. Shall I suggest learning objectives for Chapter 1.2?
+              </p>
+            </div>
+
+            <!-- AI Research Summary Card -->
+            <div class="bg-[#232B35] text-white rounded-2xl p-3.5 shadow-md">
+              <div class="text-xs font-bold mb-1.5 text-sky-200">AI Research Summary</div>
+              <ul class="text-[11px] space-y-1 text-slate-200 list-disc pl-4">
+                <li><strong>Important Concepts Detected:</strong> Superposition, Tunneling, Wave Function Collapse</li>
+                <li><strong>Learning Objectives Suggested:</strong> Define superposition, Explain wave function collapse</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Reference Upload Grid (Screen 5) -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-900">Reference Upload</span>
+              <button onclick="triggerFilePicker('*/*')" class="text-xs font-semibold text-slate-900 underline">+ Upload File</button>
+            </div>
+            <div id="studioReferenceGrid" class="grid grid-cols-2 gap-2">
+              <div class="glass-card p-2.5 rounded-xl flex items-center gap-2 text-left">
+                <span class="px-1.5 py-1 rounded-md bg-rose-500 text-white text-[9px] font-bold">PDF</span>
+                <span class="text-[11px] font-medium text-slate-900 truncate">Quantum Mechanics Textbook.pdf</span>
+              </div>
+              <div class="glass-card p-2.5 rounded-xl flex items-center gap-2 text-left">
+                <span class="px-1.5 py-1 rounded-md bg-indigo-600 text-white text-[9px] font-bold">PNG</span>
+                <span class="text-[11px] font-medium text-slate-900 truncate">Wave Function Graph.png</span>
+              </div>
+              <div class="glass-card p-2.5 rounded-xl flex items-center gap-2 text-left">
+                <span class="px-1.5 py-1 rounded-md bg-slate-800 text-white text-[9px] font-bold">PDF</span>
+                <span class="text-[11px] font-medium text-slate-900 truncate">De Broglie Paper.pdf</span>
+              </div>
+              <div class="glass-card p-2.5 rounded-xl flex items-center gap-2 text-left">
+                <span class="px-1.5 py-1 rounded-md bg-amber-500 text-white text-[9px] font-bold">ZIP</span>
+                <span class="text-[11px] font-medium text-slate-900 truncate">Code Snippets.zip</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Course Generation Options & Primary CTA (Screen 5) -->
+      <div class="max-w-5xl w-full mx-auto mt-5 flex flex-col items-center gap-3">
+        <button onclick="startCourseGeneration()" class="btn-charcoal px-12 py-3 rounded-2xl text-sm sm:text-base font-semibold shadow-xl">
+          Generate Course
+        </button>
+
+        <div class="text-xs font-semibold text-slate-900">Course Generation Options</div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 w-full">
+          <div class="glass-card rounded-xl p-2.5 text-left">
+            <div class="text-[10px] text-slate-600">Audio Style</div>
+            <select id="optAudioStyle" class="bg-transparent text-xs font-bold text-slate-900 w-full focus:outline-none">
+              <option>Realistic (Auto Mode)</option>
+              <option>Conversational Podcast</option>
+              <option>Academic Lecture</option>
+            </select>
+          </div>
+          <div class="glass-card rounded-xl p-2.5 text-left">
+            <div class="text-[10px] text-slate-600">Video Style</div>
+            <select id="optVideoStyle" class="bg-transparent text-xs font-bold text-slate-900 w-full focus:outline-none">
+              <option>Animation & Whiteboard</option>
+              <option>Avatar + Slides</option>
+              <option>Code Walkthrough</option>
+            </select>
+          </div>
+          <div class="glass-card rounded-xl p-2.5 text-left">
+            <div class="text-[10px] text-slate-600">Quality Selection</div>
+            <select id="optQuality" class="bg-transparent text-xs font-bold text-slate-900 w-full focus:outline-none">
+              <option>High (1080p HD)</option>
+              <option>Ultra (4K Studio)</option>
+              <option>Fast Draft (720p)</option>
+            </select>
+          </div>
+          <div class="glass-card rounded-xl p-2.5 text-left">
+            <div class="text-[10px] text-slate-600">Language Selection</div>
+            <select id="optLanguage" class="bg-transparent text-xs font-bold text-slate-900 w-full focus:outline-none">
+              <option>English</option>
+              <option>Spanish</option>
+              <option>Japanese</option>
+              <option>Arabic</option>
+            </select>
+          </div>
+          <div class="glass-card rounded-xl p-2.5 text-left col-span-2 sm:col-span-1">
+            <div class="text-[10px] text-slate-600">Voice Selection</div>
+            <div id="optVoiceTeacher" class="text-xs font-bold text-slate-900 truncate">Teacher Sarah J.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 5: REAL-TIME COURSE GENERATION PROGRESS (Screen 6)               -->
+    <!-- ===================================================================== -->
+    <div id="view-generating" class="hidden flex-1 flex flex-col min-h-screen p-4 sm:p-6 relative">
+      
+      <!-- Top Bar -->
+      <header class="glass-panel rounded-2xl px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl btn-charcoal flex items-center justify-center">
+            <svg class="w-4 h-4 text-sky-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 4h12M6 12h9M6 4v16" stroke-linecap="round"/></svg>
+          </div>
+          <span class="font-bold text-slate-900">Factum AI</span>
+        </div>
+
+        <span class="font-bold text-base sm:text-lg text-slate-900">Course Generation</span>
+
+        <div class="flex items-center gap-2">
+          <span id="genEstTimeLabel" class="hidden sm:inline text-xs font-medium text-slate-800 mr-2">Estimated Time: 00:12 remaining</span>
+          <button onclick="toggleGenerationPause()" id="genPauseBtn" class="px-3.5 py-1.5 rounded-xl bg-slate-700 text-white text-xs font-semibold">Pause</button>
+          <button onclick="completeGenerationImmediately()" class="btn-charcoal px-3.5 py-1.5 rounded-xl text-xs font-semibold">Finish Now</button>
+          <button onclick="cancelGeneration()" class="btn-white-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold">Cancel</button>
+        </div>
+      </header>
+
+      <!-- Vertical Pipeline Steps (Screen 6) -->
+      <div class="max-w-3xl w-full mx-auto flex flex-col items-center mb-6">
+        <div id="generationStepsList" class="space-y-3 text-left">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Progress Ring + Reference Files Grid -->
+      <div class="max-w-4xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 mb-24">
+        
+        <!-- Progress Card -->
+        <div class="glass-panel rounded-3xl p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-base text-slate-900">Progress</h3>
+            <p id="overallProgressText" class="text-xs text-slate-700 mb-4">Overall Course Progress: 42%</p>
+
+            <div class="flex items-center gap-5">
+              <!-- Circular SVG Ring -->
+              <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+                <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="40" stroke="rgba(255,255,255,0.35)" stroke-width="10" fill="none"/>
+                  <circle id="genProgressCircle" cx="50" cy="50" r="40" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" fill="none"
+                    stroke-dasharray="251.2" stroke-dashoffset="145" class="transition-all duration-300"/>
+                </svg>
+                <span id="genProgressPercent" class="absolute text-lg font-bold text-white">42%</span>
+              </div>
+
+              <!-- Chapter Sub-bars -->
+              <div class="flex-1 space-y-2.5 text-xs">
+                <div>
+                  <div class="flex justify-between font-medium text-slate-800 mb-1">
+                    <span>Chapter 1: Foundations</span>
+                    <span id="subBar1Pct">100%</span>
+                  </div>
+                  <div class="h-1.5 bg-white/30 rounded-full overflow-hidden">
+                    <div id="subBar1Fill" class="h-full bg-white rounded-full w-full transition-all"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-medium text-slate-800 mb-1">
+                    <span>Chapter 2: Whiteboard & Graphs</span>
+                    <span id="subBar2Pct">58%</span>
+                  </div>
+                  <div class="h-1.5 bg-white/30 rounded-full overflow-hidden">
+                    <div id="subBar2Fill" class="h-full bg-white rounded-full w-[58%] transition-all"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-medium text-slate-800 mb-1">
+                    <span>Chapter 3: Synthesis</span>
+                    <span id="subBar3Pct">22%</span>
+                  </div>
+                  <div class="h-1.5 bg-white/30 rounded-full overflow-hidden">
+                    <div id="subBar3Fill" class="h-full bg-white rounded-full w-[22%] transition-all"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-white/30 flex justify-between text-[11px] font-medium text-slate-800">
+            <span id="genCurrentChapterLabel">Current Chapter: 2</span>
+            <span>AI Whiteboard Sync: Active</span>
+          </div>
+        </div>
+
+        <!-- Reference & Generation Options Card -->
+        <div class="glass-panel rounded-3xl p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-base text-slate-900 mb-3">Reference</h3>
+            <div class="grid grid-cols-2 gap-2 mb-4">
+              <div class="bg-white/60 rounded-xl p-2.5 text-xs font-medium text-slate-800 truncate">📄 Textbook.pdf</div>
+              <div class="bg-white/60 rounded-xl p-2.5 text-xs font-medium text-slate-800 truncate">📈 Wave Function.png</div>
+              <div class="bg-white/60 rounded-xl p-2.5 text-xs font-medium text-slate-800 truncate">🎬 Lecture Notes.mp4</div>
+              <div class="bg-white/60 rounded-xl p-2.5 text-xs font-medium text-slate-800 truncate">💻 Code Snippets.zip</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div class="bg-white/35 rounded-xl p-2.5">
+              <div class="text-[10px] text-slate-600">Prebuilt Audio Style</div>
+              <div class="text-xs font-bold text-slate-900">Realistic (Auto Mode)</div>
+            </div>
+            <div class="bg-white/35 rounded-xl p-2.5">
+              <div class="text-[10px] text-slate-600">Prebuilt Video Style</div>
+              <div class="text-xs font-bold text-slate-900">Whiteboard & Avatar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Bottom-Right Chat Command Box (Screen 6) -->
+      <div class="fixed bottom-4 right-4 w-80 sm:w-96 glass-panel rounded-2xl p-3.5 shadow-2xl z-30">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-slate-900">Chat Command</span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/60 text-slate-700 font-semibold">Live Agent</span>
+        </div>
+        <div class="flex gap-1.5 mb-2">
+          <input id="genCommandInput" type="text" onkeydown="if(event.key==='Enter') sendGenerationCommand()"
+            placeholder="Give command: Modify script, regenerate chapter..."
+            class="flex-1 px-3 py-1.5 rounded-xl bg-white/80 text-xs text-slate-800 placeholder-slate-400 focus:outline-none" />
+          <button onclick="sendGenerationCommand()" class="btn-charcoal px-3 py-1.5 rounded-xl text-xs font-semibold">➤</button>
+        </div>
+        <p id="genCommandReply" class="text-[11px] text-slate-800 bg-white/45 rounded-xl p-2 leading-snug">
+          <strong>Factum AI Teacher:</strong> Research phase complete. Generating Chapter scripts and interactive whiteboard graphs based on your notes.
+        </p>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 6: GENERATED COURSES LIBRARY & PLAYER (Screens 7 & 8)            -->
+    <!-- ===================================================================== -->
+    <div id="view-courses" class="hidden flex-1 flex flex-col min-h-screen p-4 sm:p-6 relative">
+      
+      <!-- Top Header -->
+      <header class="glass-panel rounded-2xl px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div class="flex items-center gap-3">
+          <button onclick="navigateTo('chat')" class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-xl btn-charcoal flex items-center justify-center">
+              <svg class="w-4 h-4 text-sky-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 4h12M6 12h9M6 4v16" stroke-linecap="round"/></svg>
+            </div>
+            <span class="font-bold text-slate-900">Factum AI</span>
+          </button>
+          <span class="text-slate-400">|</span>
+          <button onclick="navigateTo('chat')" class="text-xs font-semibold text-slate-700 hover:underline">← Back to Chat</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="courseSearchInput" type="text" oninput="renderGeneratedCourses()" placeholder="🔍 Search courses..."
+            class="px-3.5 py-1.5 rounded-xl bg-white/75 text-xs text-slate-800 placeholder-slate-500 focus:outline-none w-44 sm:w-56" />
+          <button onclick="navigateTo('create-course')" class="btn-charcoal px-4 py-1.5 rounded-xl text-xs font-semibold">
+            + New Course
+          </button>
+        </div>
+      </header>
+
+      <div class="max-w-7xl w-full mx-auto flex-1 flex flex-col justify-between">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">Generated Courses</h1>
+
+          <!-- Main 3-Column Split: Course Accordion + Course Cards + Video Player & Downloads -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            
+            <!-- Left & Center Courses List + Expandable Chapter Accordion (7 cols) -->
+            <div id="generatedCoursesContainer" class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Right Interactive Video Lecture Player & Export Downloads (5 cols) -->
+            <div class="lg:col-span-5 space-y-4">
+              
+              <!-- Embedded Interactive Lecture Canvas Player (Screen 7) -->
+              <div class="glass-panel rounded-3xl p-3.5 shadow-xl">
+                <div class="relative rounded-2xl bg-[#0D131A] overflow-hidden aspect-video flex flex-col justify-between">
+                  <canvas id="coursePlayerCanvas" class="w-full h-full block"></canvas>
+                  
+                  <!-- Center Play Overlay -->
+                  <button id="coursePlayerPlayBtn" onclick="toggleCourseVideoPlayback()"
+                    class="absolute inset-0 m-auto w-14 h-14 rounded-full bg-white/25 hover:bg-white/40 backdrop-blur-md text-white flex items-center justify-center text-xl shadow-lg transition-transform hover:scale-105">
+                    ▶
+                  </button>
+
+                  <!-- Bottom Player Controls -->
+                  <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent px-3 py-2 flex items-center justify-between text-[11px] text-white">
+                    <div class="flex items-center gap-2">
+                      <button onclick="toggleCourseVideoPlayback()" class="hover:text-sky-300 font-semibold">↺ Return 5 min</button>
+                      <span class="text-white/60">To 1.37 min</span>
+                    </div>
+                    <button onclick="speakCourseLessonSummary()" class="hover:text-sky-300">🔊 Audio</button>
+                  </div>
+                </div>
+                <div class="mt-2.5 px-1 flex items-center justify-between">
+                  <span id="activePlayerLessonTitle" class="text-xs font-bold text-slate-900 truncate">Video 2.1: Position & Momentum</span>
+                  <button onclick="openClassroom(document.getElementById('activePlayerLessonTitle').textContent)" class="text-xs font-semibold text-slate-900 underline">
+                    Open Full Whiteboard ↗
+                  </button>
+                </div>
+              </div>
+
+              <!-- Download Cards Grid (Screen 7: Download Video MP4, Download Audio MP3, Download PDF Summary) -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button onclick="downloadCourseAsset('video')" class="glass-card rounded-2xl p-3 flex items-center gap-3 text-left">
+                  <div class="w-10 h-10 rounded-xl bg-sky-600 text-white flex flex-col items-center justify-center shrink-0">
+                    <span class="text-sm">↓</span>
+                    <span class="text-[8px] font-bold">MP4</span>
+                  </div>
+                  <div>
+                    <div class="text-xs font-bold text-slate-900">Download Video</div>
+                    <div class="text-[10px] text-slate-600">Whiteboard Lecture</div>
+                  </div>
+                </button>
+
+                <button onclick="downloadCourseAsset('audio')" class="glass-card rounded-2xl p-3 flex items-center gap-3 text-left">
+                  <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex flex-col items-center justify-center shrink-0">
+                    <span class="text-sm">🎧</span>
+                    <span class="text-[8px] font-bold">WAV</span>
+                  </div>
+                  <div>
+                    <div class="text-xs font-bold text-slate-900">Download Audio</div>
+                    <div class="text-[10px] text-slate-600">Voice Narration</div>
+                  </div>
+                </button>
+
+                <button onclick="downloadCourseAsset('pdf')" class="glass-card rounded-2xl p-3 flex items-center gap-3 text-left sm:col-span-2">
+                  <div class="w-10 h-10 rounded-xl bg-rose-600 text-white flex flex-col items-center justify-center shrink-0">
+                    <span class="text-sm">📄</span>
+                    <span class="text-[8px] font-bold">TXT/PDF</span>
+                  </div>
+                  <div>
+                    <div class="text-xs font-bold text-slate-900">Download PDF Summary</div>
+                    <div class="text-[10px] text-slate-600">Complete Notes, Equations & Study Guide</div>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Course Actions Toolbar & Floating Course Chat Assistant (Screen 7) -->
+        <div class="mt-6 pt-4 border-t border-white/30 flex flex-col lg:flex-row items-start lg:items-end justify-between gap-4">
+          <div>
+            <div class="text-xs font-bold text-slate-900 mb-2">Course Actions</div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="openClassroom(selectedCourseTitle)" class="btn-charcoal px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+                <span>▶ Continue Learning</span>
+              </button>
+              <button onclick="navigateTo('create-course')" class="btn-white-pill px-3.5 py-2 rounded-xl text-xs font-semibold">✏️ Edit Module</button>
+              <button onclick="regenerateSelectedCourse()" class="btn-white-pill px-3.5 py-2 rounded-xl text-xs font-semibold">🔄 Regenerate</button>
+              <button onclick="duplicateSelectedCourse()" class="btn-white-pill px-3.5 py-2 rounded-xl text-xs font-semibold">📋 Duplicate Course</button>
+              <button onclick="shareSelectedCourse()" class="btn-white-pill px-3.5 py-2 rounded-xl text-xs font-semibold">🔗 Share</button>
+              <button onclick="deleteSelectedCourse()" class="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-950 text-xs font-semibold">🗑️ Delete</button>
+            </div>
+          </div>
+
+          <!-- Floating Course Assistant Widget (Screen 7) -->
+          <div class="w-full lg:w-96 glass-panel rounded-2xl p-3.5 shadow-xl">
+            <div class="flex items-center justify-between mb-1.5">
+              <span id="courseAssistantHeader" class="text-xs font-bold text-slate-900">Chat Assistant: Quantum Mechanics</span>
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            </div>
+            <div id="courseAssistantMessages" class="text-[11px] bg-white/85 rounded-xl p-2.5 text-slate-800 space-y-1.5 mb-2 max-h-28 overflow-y-auto">
+              <div><strong>User:</strong> Regenerate Chapter 2 with more visual examples.</div>
+              <div><strong>Factum AI:</strong> Analyzing request. Added wave-function interference diagrams to Chapter 2!</div>
+            </div>
+            <div class="flex gap-1.5">
+              <input id="courseAssistantInput" type="text" onkeydown="if(event.key==='Enter') sendCourseAssistantMsg()"
+                placeholder="Ask to modify chapters or add visual examples..."
+                class="flex-1 px-3 py-1.5 rounded-xl bg-white text-xs text-slate-800 focus:outline-none" />
+              <button onclick="sendCourseAssistantMsg()" class="btn-charcoal px-3 py-1.5 rounded-xl text-xs font-semibold">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS: UPGRADE PRO, USER PROFILE, MEMORY & NOTES                     -->
+  <!-- ===================================================================== -->
+  <div id="globalModalBackdrop" class="hidden fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div id="globalModalCard" class="bg-white/95 backdrop-blur-xl rounded-3xl max-w-md w-full p-6 shadow-2xl border border-white relative">
+      <!-- Dynamic modal content -->
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. STATE & DATA DEFINITIONS
+    // =========================================================================
+    const apiKey = ""; // Canvas runtime injects API key automatically when empty
+
+    const TEACHERS = [
+      {
+        id: 'sarah',
+        name: 'Sarah J.',
+        ageGroup: '18-35',
+        bio: 'Female, late 20s • Warm & articulate',
+        style: 'Interactive & Story-driven',
+        language: 'English',
+        voicePitch: 1.08,
+        voiceRate: 1.0,
+        hair: '#2C221E',
+        skin: '#F3CBB2',
+        blazer: '#222B36',
+        shirt: '#F8FAFC',
+        intro: "Hello! I'm Sarah, your dedicated AI teacher. I love breaking complex ideas down into clear stories and visual whiteboard diagrams."
+      },
+      {
+        id: 'david',
+        name: 'David K.',
+        ageGroup: '18-35',
+        bio: 'Male, early 30s • Friendly, casual-professional',
+        style: 'Analytical & Problem-focused',
+        language: 'English',
+        voicePitch: 0.92,
+        voiceRate: 1.02,
+        hair: '#3E2E23',
+        skin: '#EBC0A3',
+        blazer: '#334155',
+        shirt: '#E2E8F0',
+        glasses: true,
+        intro: "Hi there, I'm David. Together we will tackle tough problems step-by-step using equations, proofs, and live graphs."
+      },
+      {
+        id: 'maria',
+        name: 'Maria L.',
+        ageGroup: '18-35',
+        bio: 'Female, early 20s • Energetic & modern',
+        style: 'Visual & Creative',
+        language: 'Spanish / English',
+        voicePitch: 1.15,
+        voiceRate: 1.04,
+        hair: '#4A2E20',
+        skin: '#E4B18E',
+        blazer: '#D97706',
+        shirt: '#FEF3C7',
+        intro: "¡Hola! I'm Maria. I bring concepts to life with colorful sketches, intuitive analogies, and creative design!"
+      },
+      {
+        id: 'kenji',
+        name: 'Kenji T.',
+        ageGroup: '35-65+',
+        bio: 'Male, mid-30s • Calm & structured',
+        style: 'Structured & Research-oriented',
+        language: 'Japanese / English',
+        voicePitch: 0.95,
+        voiceRate: 0.96,
+        hair: '#18181B',
+        skin: '#F1C9AE',
+        blazer: '#1E293B',
+        shirt: '#FFFFFF',
+        intro: "Welcome. I am Kenji. My lessons are structured, methodical, and deeply grounded in primary research papers."
+      },
+      {
+        id: 'aisha',
+        name: 'Aisha A.',
+        ageGroup: '7-17',
+        bio: 'Female, late 20s • Inspiring & thoughtful',
+        style: 'Discussion & Critical Thinking',
+        language: 'Arabic / English',
+        voicePitch: 1.06,
+        voiceRate: 0.98,
+        hair: '#1E1B18',
+        skin: '#D69E7A',
+        blazer: '#475569',
+        shirt: '#F1F5F9',
+        hijab: '#D8A7B1',
+        intro: "Greetings! I'm Aisha. Let's explore every angle of your topic through Socratic dialogue and critical thinking."
+      },
+      {
+        id: 'liam',
+        name: 'Liam O.',
+        ageGroup: '3-7',
+        bio: 'Male, mid-20s • Upbeat & hands-on',
+        style: 'Coding & Application-based',
+        language: 'English',
+        voicePitch: 1.0,
+        voiceRate: 1.05,
+        hair: '#5C3D28',
+        skin: '#F5D0B8',
+        blazer: '#2563EB',
+        shirt: '#EFF6FF',
+        intro: "Hey! I'm Liam. Let's build real code, run live simulations, and learn by experimenting directly on the board!"
+      }
+    ];
+
+    let selectedTeacher = TEACHERS[0];
+    let currentTopic = 'Photosynthesis & Energy Conversion';
+    let stagedAttachments = [];
+    let chatMessages = [];
+    let recentChats = [
+      { id: 'c1', title: 'Photosynthesis PDF Analysis', topic: 'Photosynthesis & Energy Conversion' },
+      { id: 'c2', title: 'Quantum Superposition & Waves', topic: 'Advanced Physics: Quantum Mechanics' },
+      { id: 'c3', title: 'Neural Network Backpropagation', topic: 'Machine Learning Fundamentals' }
+    ];
+
+    let blueprintModules = [
+      {
+        id: 'm1',
+        title: 'Module 1: Fundamentals of Quantum Mechanics',
+        chapters: [
+          { id: 'ch1', title: 'Chapter 1.1: Wave-Particle Duality', lesson: 'Lesson 1.1.1: De Broglie Wavelength', notes: 'Matter exhibits both wave and particle properties: λ = h / p.' },
+          { id: 'ch2', title: 'Chapter 1.2: The Heisenberg Uncertainty Principle', lesson: 'Lesson 1.2.1: Position & Momentum Limits', notes: 'Δx · Δp ≥ ħ / 2 limits simultaneous precision.' },
+          { id: 'ch3', title: 'Chapter 1.3: Schrodinger’s Equation', lesson: 'Lesson 1.3.1: Time-Dependent Wave Evolution', notes: 'iħ ∂ψ/∂t = Ĥψ governs quantum state evolution.' }
+        ]
+      }
+    ];
+
+    let generatedCourses = [
+      {
+        id: 'course-1',
+        title: 'Advanced Physics: Quantum Mechanics',
+        subject: 'Physics',
+        chaptersCount: 12,
+        videosCount: 64,
+        progress: 68,
+        updated: '3 days ago',
+        status: 'In Progress',
+        accent: 'sky',
+        chapters: [
+          { title: 'Chapter 1: Wave-Particle Duality', status: 'Completed, 100%', pct: 100 },
+          { title: 'Chapter 2: The Uncertainty Principle', status: 'In Progress, 54%', pct: 54, sub: ['Video 2.1: Position & Momentum (54%)', 'Video 2.2: Energy & Time (0%)'] },
+          { title: 'Chapter 3: Schrodinger’s Equation', status: 'Not Started', pct: 0 }
+        ]
+      },
+      {
+        id: 'course-2',
+        title: 'Machine Learning Fundamentals',
+        subject: 'Computer Science',
+        chaptersCount: 8,
+        videosCount: 40,
+        progress: 100,
+        updated: '1 week ago',
+        status: 'Completed',
+        accent: 'emerald',
+        chapters: [
+          { title: 'Chapter 1: Gradient Descent & Loss Landscapes', status: 'Completed, 100%', pct: 100 },
+          { title: 'Chapter 2: Neural Architectures & Attention', status: 'Completed, 100%', pct: 100 }
+        ]
+      }
+    ];
+
+    let selectedCourseId = 'course-1';
+    let selectedCourseTitle = 'Advanced Physics: Quantum Mechanics';
+
+    // Whiteboard & Video Loop States
+    let activeGraphType = 'quantum';
+    let customGraphConfig = null;
+    let userInkStrokes = [];
+    let isDrawingInk = false;
+    let currentInkPath = [];
+    let isCourseVideoPlaying = false;
+    let courseVideoTick = 0;
+
+    // =========================================================================
+    // 2. AVATAR SVG GENERATOR (Crisp Illustrated AI Teachers)
+    // =========================================================================
+    function getTeacherAvatarSVG(teacher) {
+      const glassesSvg = teacher.glasses ? `
+        <rect x="33" y="42" width="14" height="9" rx="2.5" fill="none" stroke="#1E293B" stroke-width="1.8"/>
+        <rect x="53" y="42" width="14" height="9" rx="2.5" fill="none" stroke="#1E293B" stroke-width="1.8"/>
+        <line x1="47" y1="46" x2="53" y2="46" stroke="#1E293B" stroke-width="1.8"/>
+      ` : '';
+
+      const hijabSvg = teacher.hijab ? `
+        <path d="M22 46 C22 20, 78 20, 78 46 L82 95 L18 95 Z" fill="${teacher.hijab}"/>
+      ` : `
+        <path d="M25 46 C25 18, 75 18, 75 46 C77 62, 74 74, 68 78 L32 78 C26 74, 23 62, 25 46 Z" fill="${teacher.hair}"/>
+      `;
+
+      return `
+        <svg viewBox="0 0 100 100" class="w-full h-full object-cover bg-gradient-to-b from-slate-200 to-slate-300">
+          <defs>
+            <radialGradient id="bgGlow-${teacher.id}" cx="50%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#B8C7D6" stop-opacity="1"/>
+            </radialGradient>
+          </defs>
+          <rect width="100" height="100" fill="url(#bgGlow-${teacher.id})"/>
+          ${hijabSvg}
+          <!-- Shoulders & Blazer -->
+          <path d="M16 100 C18 79, 34 74, 50 74 C66 74, 82 79, 84 100 Z" fill="${teacher.blazer}"/>
+          <path d="M39 74 L50 93 L61 74 Z" fill="${teacher.shirt}"/>
+          <!-- Neck -->
+          <rect x="43" y="61" width="14" height="15" rx="6" fill="${teacher.skin}"/>
+          <!-- Face -->
+          <path d="M32 42 C32 27, 68 27, 68 42 C68 58, 60 67, 50 67 C40 67, 32 58, 32 42 Z" fill="${teacher.skin}"/>
+          <!-- Hair Front Bangs -->
+          ${!teacher.hijab ? `<path d="M31 41 C32 26, 68 26, 69 41 C63 32, 48 31, 31 41 Z" fill="${teacher.hair}"/>` : ''}
+          <!-- Eyes & Smile -->
+          <circle cx="41" cy="46" r="2.2" fill="#1E293B"/>
+          <circle cx="59" cy="46" r="2.2" fill="#1E293B"/>
+          <path d="M37 41 Q41 39 45 41" stroke="#1E293B" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <path d="M55 41 Q59 39 63 41" stroke="#1E293B" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <path d="M44 56 Q50 61 56 56" stroke="#9F4A4A" stroke-width="2" fill="none" stroke-linecap="round"/>
+          ${glassesSvg}
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 3. NAVIGATION & VIEW ROUTER
+    // =========================================================================
+    function navigateTo(viewName) {
+      const views = ['chat', 'classroom', 'teachers', 'create-course', 'generating', 'courses'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.add('hidden');
+      });
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      toggleMobileSidebar(false);
+
+      if (viewName === 'teachers') renderTeacherSelector();
+      if (viewName === 'create-course') renderCourseBlueprint();
+      if (viewName === 'courses') {
+        renderGeneratedCourses();
+        startCoursePlayerPreviewLoop();
+      }
+      if (viewName === 'classroom') {
+        setTimeout(() => {
+          resizeWhiteboardCanvas();
+          drawWhiteboardScene();
+        }, 50);
+      }
+    }
+
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('mainSidebar');
+      const backdrop = document.getElementById('mobileSidebarBackdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'px-4 py-2.5 rounded-2xl bg-slate-900/95 text-white text-xs font-medium shadow-xl border border-white/15 backdrop-blur-md transition-all duration-300';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+
+    // =========================================================================
+    // 4. GEMINI API INTEGRATION (With Exponential Backoff & Smart Fallbacks)
+    // =========================================================================
+    async function callGeminiAPI(promptText, systemPrompt, attachments = []) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const parts = [{ text: promptText }];
+      for (const att of attachments) {
+        if (att.base64Data && att.mimeType && (att.mimeType.startsWith('image/') || att.mimeType === 'application/pdf')) {
+          parts.push({
+            inlineData: {
+              mimeType: att.mimeType,
+              data: att.base64Data
+            }
+          });
+        } else if (att.textContent) {
+          parts.push({ text: `\n[Attached File: ${att.name}]\n${att.textContent.slice(0, 6000)}` });
+        } else {
+          parts.push({ text: `\n[Attached Media File: ${att.name} (${att.typeLabel})]` });
+        }
+      }
+
+      const payload = {
+        contents: [{ role: 'user', parts }],
+        systemInstruction: { parts: [{ text: systemPrompt }] }
+      };
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) return text;
+          throw new Error('Empty candidate');
+        } catch (err) {
+          if (attempt < delays.length) {
+            await new Promise(r => setTimeout(r, delays[attempt]));
+          } else {
+            return generateSmartFallbackResponse(promptText, attachments);
+          }
+        }
+      }
+    }
+
+    function generateSmartFallbackResponse(prompt, attachments) {
+      const p = prompt.toLowerCase();
+      const fileNames = attachments.map(a => a.name).join(', ');
+      const filePrefix = fileNames ? `Based on your uploaded file (${fileNames}), here is a structured breakdown:\n\n` : '';
+
+      if (p.includes('photosynthesis')) {
+        return `${filePrefix}**Photosynthesis & Solar Energy Conversion**\n\n1. **Light-Dependent Reactions (Thylakoid Membrane):** Chlorophyll absorbs photons ($680\\text{ nm}$ & $700\\text{ nm}$), splitting $\\text{H}_2\\text{O}$ into $\\text{O}_2$, protons, and energized electrons to synthesize **ATP** and **NADPH**.\n2. **Calvin Cycle (Stroma):** RuBisCO fixes atmospheric $\\text{CO}_2$ into 3-PGA and reduces it into **G3P glucose precursors**.\n3. **Graph Insight:** As seen on our Whiteboard, photosynthetic rate rises linearly with light intensity before plateauing at the $\\text{CO}_2$ saturation threshold.`;
+      }
+      if (p.includes('quantum') || p.includes('superposition') || p.includes('wave')) {
+        return `${filePrefix}**Quantum Superposition & Wave Function $\\psi(x)$**\n\n• A quantum system exists in a linear combination of basis states: $|\\Psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle$, where $|\\alpha|^2 + |\\beta|^2 = 1$.\n• **Constructive & Destructive Interference:** When wave functions overlap on the whiteboard graph, phase alignment creates high-probability peaks ($|\\psi(x)|^2$).\n• Click **Talk to AI Teacher** to inspect the interactive wave graph live!`;
+      }
+      if (attachments.length > 0) {
+        return `${filePrefix}I have analyzed **${fileNames}** using ${selectedTeacher.name}'s ${selectedTeacher.style} approach:\n\n• **Core Concepts Extracted:** Key structural definitions, quantitative relationships, and actionable takeaways from your uploaded media.\n• **Next Step:** Switch to **AI Teacher Whiteboard Mode** so I can plot these concepts visually and walk you through them step-by-step.`;
+      }
+      return `Great question! As **${selectedTeacher.name}** (${selectedTeacher.style}), here is a clear breakdown of **"${prompt}"**:\n\n1. **Core Concept:** Every complex topic reduces to fundamental building blocks and causal relationships.\n2. **Visual Intuition:** On the interactive whiteboard, we can map how variables respond dynamically.\n3. **Interactive Practice:** Would you like me to open the **AI Teacher Whiteboard** or generate a full multi-chapter course on this topic?`;
+    }
+
+    // =========================================================================
+    // 5. CHAT WORKSPACE, FILE UPLOADS & VOICE DICTATION
+    // =========================================================================
+    function renderRecentChats(filter = '') {
+      const container = document.getElementById('recentChatsList');
+      const filtered = recentChats.filter(c => c.title.toLowerCase().includes(filter.toLowerCase()));
+      container.innerHTML = filtered.map(chat => `
+        <button onclick="loadRecentChat('${chat.id}')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-white/60 transition-colors truncate flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-500 shrink-0"></span>
+          <span class="truncate">${chat.title}</span>
+        </button>
+      `).join('');
+    }
+
+    function filterChatHistory(val) {
+      renderRecentChats(val);
+    }
+
+    function createNewChat() {
+      chatMessages = [];
+      stagedAttachments = [];
+      renderStagedFiles();
+      resetToHero();
+      toggleMobileSidebar(false);
+    }
+
+    function resetToHero() {
+      document.getElementById('heroSection').classList.remove('hidden');
+      document.getElementById('activeChatThread').classList.add('hidden');
+    }
+
+    function loadRecentChat(id) {
+      const found = recentChats.find(c => c.id === id);
+      if (!found) return;
+      currentTopic = found.topic;
+      if (found.id === 'c1') {
+        loadSamplePdfAndAsk();
+      } else {
+        runQuickPrompt(`Explain ${found.topic} in detail`);
+      }
+      toggleMobileSidebar(false);
+    }
+
+    function selectModePrompt(modeName, promptText) {
+      const input = document.getElementById('chatInput');
+      input.value = promptText;
+      input.focus();
+      showToast(`${modeName} mode activated`);
+    }
+
+    function runQuickPrompt(text) {
+      document.getElementById('chatInput').value = text;
+      sendChatMessage();
+    }
+
+    function loadSamplePdfAndAsk() {
+      stagedAttachments = [{
+        name: 'Chapter 6 - Photosynthesis.pdf',
+        typeLabel: 'PDF Document • Ready for analysis',
+        mimeType: 'application/pdf',
+        isSample: true
+      }];
+      renderStagedFiles();
+      document.getElementById('chatInput').value = 'Can you summarize the photosynthesis process from the PDF?';
+      sendChatMessage();
+    }
+
+    function toggleAttachmentMenu() {
+      const pop = document.getElementById('attachmentMenuPopover');
+      pop.classList.toggle('hidden');
+    }
+
+    function triggerFilePicker(acceptAttr) {
+      document.getElementById('attachmentMenuPopover').classList.add('hidden');
+      const input = document.getElementById('hiddenFileInput');
+      input.accept = acceptAttr;
+      input.click();
+    }
+
+    function simulateCameraCapture() {
+      document.getElementById('attachmentMenuPopover').classList.add('hidden');
+      stagedAttachments.push({
+        name: 'Whiteboard_Snapshot_' + new Date().getHours() + new Date().getMinutes() + '.png',
+        typeLabel: 'Camera Capture • Ready for analysis',
+        mimeType: 'image/png'
+      });
+      renderStagedFiles();
+      showToast('Camera snapshot captured and attached!');
+    }
+
+    function handleRealFileUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      files.forEach(file => {
+        const reader = new FileReader();
+        const isText = file.type.startsWith('text/') || /\.(py|js|html|css|md|json|ts|cpp)$/i.test(file.name);
+
+        reader.onload = () => {
+          const resultStr = reader.result;
+          const base64Data = !isText && typeof resultStr === 'string' && resultStr.includes(',')
+            ? resultStr.split(',')[1]
+            : null;
+
+          stagedAttachments.push({
+            name: file.name,
+            typeLabel: `${file.type || 'Document'} • ${(file.size / 1024).toFixed(1)} KB`,
+            mimeType: file.type || 'application/octet-stream',
+            base64Data,
+            textContent: isText ? resultStr : null,
+            previewUrl: file.type.startsWith('image/') ? resultStr : null
+          });
+          renderStagedFiles();
+        };
+
+        if (isText) reader.readAsText(file);
+        else reader.readAsDataURL(file);
+      });
+
+      event.target.value = '';
+    }
+
+    function renderStagedFiles() {
+      const bar = document.getElementById('stagedFilesBar');
+      if (!stagedAttachments.length) {
+        bar.classList.add('hidden');
+        bar.innerHTML = '';
+        return;
+      }
+      bar.classList.remove('hidden');
+      bar.classList.add('flex');
+      bar.innerHTML = stagedAttachments.map((att, idx) => `
+        <div class="bg-white/95 border border-white rounded-xl px-3 py-1.5 shadow-sm flex items-center gap-2 text-xs">
+          <span class="px-1.5 py-0.5 rounded bg-rose-500 text-white text-[9px] font-bold">FILE</span>
+          <span class="font-semibold text-slate-800 max-w-[160px] truncate">${att.name}</span>
+          <button onclick="removeStagedFile(${idx})" class="text-slate-400 hover:text-rose-600 font-bold">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function removeStagedFile(idx) {
+      stagedAttachments.splice(idx, 1);
+      renderStagedFiles();
+    }
+
+    function handleChatKeydown(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendChatMessage();
+      }
+    }
+
+    async function sendChatMessage() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text && stagedAttachments.length === 0) return;
+
+      const userPrompt = text || `Please analyze these uploaded files: ${stagedAttachments.map(a => a.name).join(', ')}`;
+      const currentFiles = [...stagedAttachments];
+
+      // Update topic context
+      currentTopic = userPrompt.slice(0, 48);
+      if (userPrompt.toLowerCase().includes('photosynthesis')) {
+        currentTopic = 'Photosynthesis & Energy Conversion';
+        activeGraphType = 'photosynthesis';
+      } else if (userPrompt.toLowerCase().includes('quantum')) {
+        currentTopic = 'Advanced Physics: Quantum Mechanics';
+        activeGraphType = 'quantum';
+      }
+
+      // Add to Recents if new
+      recentChats.unshift({ id: 'c-' + Date.now(), title: currentTopic, topic: currentTopic });
+      renderRecentChats();
+
+      // Switch from Hero to Chat Thread
+      document.getElementById('heroSection').classList.add('hidden');
+      const thread = document.getElementById('activeChatThread');
+      thread.classList.remove('hidden');
+
+      // Append User Message & File Card (Screen 2 style)
+      chatMessages.push({ role: 'user', text: userPrompt, files: currentFiles });
+      input.value = '';
+      stagedAttachments = [];
+      renderStagedFiles();
+      renderChatMessages(true);
+
+      // Call Gemini API
+      const sysPrompt = `You are ${selectedTeacher.name}, an AI Teacher on Factum AI. Your teaching style is ${selectedTeacher.style}. Give a clear, helpful, structured answer.`;
+      const reply = await callGeminiAPI(userPrompt, sysPrompt, currentFiles);
+
+      chatMessages.push({ role: 'ai', text: reply });
+      renderChatMessages(false);
+    }
+
+    function formatMarkdownLite(str) {
+      return str
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br/>');
+    }
+
+    function renderChatMessages(isThinking) {
+      const thread = document.getElementById('activeChatThread');
+      let html = chatMessages.map(msg => {
+        if (msg.role === 'user') {
+          const filesHtml = (msg.files || []).map(f => `
+            <div class="mt-2.5 bg-white/95 rounded-2xl p-3.5 border border-white shadow-md flex items-center gap-3.5 max-w-md">
+              ${f.previewUrl
+                ? `<img src="${f.previewUrl}" class="w-12 h-12 rounded-xl object-cover border border-slate-200" />`
+                : `<div class="w-11 h-11 rounded-xl bg-rose-500/15 text-rose-600 flex flex-col items-center justify-center font-bold text-[10px] shrink-0">
+                     <span>📄</span><span>DOC</span>
+                   </div>`
+              }
+              <div class="overflow-hidden">
+                <div class="text-sm font-bold text-slate-900 truncate">${f.name}</div>
+                <div class="text-xs text-slate-500">${f.typeLabel || 'Ready for analysis.'}</div>
+              </div>
+            </div>
+          `).join('');
+
+          return `
+            <div class="flex flex-col items-start">
+              <div class="text-sm sm:text-base text-slate-900 bg-white/40 backdrop-blur-md px-4 py-3 rounded-2xl border border-white/50">
+                <strong>User:</strong> ${msg.text}
+              </div>
+              ${filesHtml}
+            </div>
+          `;
+        } else {
+          return `
+            <div class="glass-panel rounded-3xl p-5 border border-white/60 shadow-lg space-y-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-full overflow-hidden border border-white">${getTeacherAvatarSVG(selectedTeacher)}</div>
+                  <div>
+                    <div class="text-xs font-bold text-slate-900">Factum • ${selectedTeacher.name}</div>
+                    <div class="text-[10px] text-slate-700">${selectedTeacher.style}</div>
+                  </div>
+                </div>
+                <button onclick="speakText(\`${msg.text.replace(/[`*#$\\]/g, '')}\`)" class="px-3 py-1 rounded-full bg-white/75 hover:bg-white text-xs font-semibold text-slate-800">
+                  🔊 Listen
+                </button>
+              </div>
+
+              <div class="text-sm text-slate-900 leading-relaxed bg-white/75 rounded-2xl p-4">
+                ${formatMarkdownLite(msg.text)}
+              </div>
+
+              <!-- Screen 2 Glowing Transition Trigger: "Talk to AI Teacher 📹 — Switching from Chat Mode" -->
+              <div class="flex flex-col items-center pt-1">
+                <button onclick="openClassroom('${currentTopic.replace(/'/g, '')}')"
+                  class="px-7 py-3 rounded-full bg-gradient-to-r from-white/55 via-white/80 to-white/55 hover:from-white hover:to-white border border-white shadow-xl text-slate-900 font-bold text-sm sm:text-base flex items-center gap-2.5 transition-all hover:scale-[1.02]">
+                  <span>Talk to AI Teacher</span>
+                  <span class="text-lg">📹</span>
+                </button>
+                <span class="text-[11px] font-medium text-white/95 mt-1.5">Switching from Chat Mode ↘</span>
+              </div>
+            </div>
+          `;
+        }
+      }).join('');
+
+      if (isThinking) {
+        html += `
+          <div class="glass-panel rounded-2xl p-4 max-w-xs flex items-center gap-3">
+            <div class="flex gap-1">
+              <span class="w-2 h-2 rounded-full bg-slate-800 animate-bounce"></span>
+              <span class="w-2 h-2 rounded-full bg-slate-800 animate-bounce" style="animation-delay:0.15s"></span>
+              <span class="w-2 h-2 rounded-full bg-slate-800 animate-bounce" style="animation-delay:0.3s"></span>
+            </div>
+            <span class="text-xs font-semibold text-slate-800">Factum is analyzing & preparing board...</span>
+          </div>
+        `;
+      }
+
+      thread.innerHTML = html;
+      const scrollArea = document.getElementById('chatScrollArea');
+      scrollArea.scrollTop = scrollArea.scrollHeight;
+    }
+
+    // Voice Speech-to-Text (Web Speech API)
+    function toggleVoiceDictation(targetInputId = 'chatInput') {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast('Voice microphone simulated: "Explain photosynthesis with a graph"');
+        document.getElementById(targetInputId).value = 'Explain photosynthesis with a graph';
+        return;
+      }
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      showToast('🎙️ Listening... Speak now');
+      recognition.onresult = (e) => {
+        const transcript = e.results[0][0].transcript;
+        document.getElementById(targetInputId).value = transcript;
+        showToast('Captured voice input!');
+      };
+      recognition.onerror = () => showToast('Microphone ready — type or click a prompt.');
+      recognition.start();
+    }
+
+    // Text-to-Speech (Web Speech Synthesis)
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text.slice(0, 320));
+      utter.pitch = selectedTeacher.voicePitch || 1.0;
+      utter.rate = selectedTeacher.voiceRate || 1.0;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // =========================================================================
+    // 6. LIVE AI TEACHER CLASSROOM & INTERACTIVE WHITEBOARD GRAPH ENGINE
+    // =========================================================================
+    function openClassroom(lessonTitle) {
+      if (lessonTitle) {
+        currentTopic = lessonTitle;
+        document.getElementById('classroomLessonTitle').value = lessonTitle;
+      }
+      document.getElementById('classroomTeacherName').textContent = `${selectedTeacher.name} (AI Teacher)`;
+      document.getElementById('classroomMiniAvatar').innerHTML = getTeacherAvatarSVG(selectedTeacher);
+      document.getElementById('classroomLargeAvatar').innerHTML = getTeacherAvatarSVG(selectedTeacher);
+
+      if (lessonTitle.toLowerCase().includes('photosynthesis')) {
+        renderWhiteboardPreset('photosynthesis');
+      } else if (lessonTitle.toLowerCase().includes('machine') || lessonTitle.toLowerCase().includes('neural')) {
+        renderWhiteboardPreset('neural');
+      } else {
+        renderWhiteboardPreset('quantum');
+      }
+
+      navigateTo('classroom');
+    }
+
+    function closeClassroom() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      navigateTo('chat');
+    }
+
+    function updateClassroomTopic(val) {
+      currentTopic = val;
+      showToast(`Lesson updated: ${val}`);
+    }
+
+    function toggleClassroomMic() {
+      showToast('Classroom Microphone toggled');
+    }
+
+    function toggleClassroomCam() {
+      showToast('AI Teacher Studio Camera HD active');
+    }
+
+    function rewindClassroomLesson() {
+      document.getElementById('classroomProgressBar').style.width = '30%';
+      showToast('Rewound lesson segment by 5 minutes');
+    }
+
+    function speakCurrentTeacherCaption() {
+      const cap = document.getElementById('classroomAvatarCaption').textContent;
+      speakText(cap);
+      showToast(`🔊 ${selectedTeacher.name} speaking...`);
+    }
+
+    function renderWhiteboardPreset(type) {
+      activeGraphType = type;
+      customGraphConfig = null;
+      const titleEl = document.getElementById('whiteboardHeaderTitle');
+      const codeEl = document.getElementById('whiteboardCodeBlock');
+      const noteEl = document.getElementById('whiteboardSummaryNote');
+      const capEl = document.getElementById('classroomAvatarCaption');
+
+      if (type === 'photosynthesis') {
+        titleEl.textContent = 'Modern AI Digital Whiteboard — Photosynthesis Efficiency';
+        codeEl.textContent = `6CO₂ + 6H₂O + Light → C₆H₁₂O₆ + 6O₂\nEfficiency η(I) = P_max · (1 - e^(-αI))\nSaturation Point: I ≈ 350 μmol/m²/s`;
+        noteEl.textContent = 'Notice the conversion efficiency peak in the graph on the board before CO₂ saturation levels off the curve.';
+        capEl.textContent = 'Plants use sunlight to create chemical energy. Notice the conversion efficiency curve on the whiteboard—rate climbs rapidly until light saturation occurs.';
+      } else if (type === 'neural') {
+        titleEl.textContent = 'Modern AI Digital Whiteboard — Gradient Descent Loss';
+        codeEl.textContent = `L(θ) = (1/N) Σ (yᵢ - ŷᵢ)²\nθ_{t+1} = θ_t - η ∇L(θ_t)\nConvergence achieved at Epoch 42`;
+        noteEl.textContent = 'Exponential decay in training & validation loss demonstrates stable learning rate convergence.';
+        capEl.textContent = 'As gradient descent steps down the loss landscape on the whiteboard, error drops sharply and stabilizes without overfitting.';
+      } else {
+        titleEl.textContent = 'Modern AI Digital Whiteboard — Quantum Wave Function';
+        codeEl.textContent = `ψ(x,t) = A·sin(kx - ωt)\nP(x) = |ψ(x)|²\nSuperposition: |Ψ⟩ = α|0⟩ + β|1⟩`;
+        noteEl.textContent = 'The superposition principle allows multiple states simultaneously, creating constructive peaks on the wave graph.';
+        capEl.textContent = 'The superposition principle allows for multiple states simultaneously, as shown in the wave function graph on the board.';
+      }
+
+      drawWhiteboardScene();
+    }
+
+    function resizeWhiteboardCanvas() {
+      const canvas = document.getElementById('whiteboardCanvas');
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width || 380;
+      canvas.height = rect.height || 210;
+    }
+
+    function clearWhiteboardUserStrokes() {
+      userInkStrokes = [];
+      drawWhiteboardScene();
+      showToast('Whiteboard annotations cleared');
+    }
+
+    function drawWhiteboardScene() {
+      const canvas = document.getElementById('whiteboardCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle Engineering Grid
+      ctx.strokeStyle = '#E2E8F0';
+      ctx.lineWidth = 1;
+      for (let x = 28; x < w; x += 28) {
+        ctx.beginPath(); ctx.moveTo(x, 12); ctx.lineTo(x, h - 22); ctx.stroke();
+      }
+      for (let y = 16; y < h - 20; y += 24) {
+        ctx.beginPath(); ctx.moveTo(28, y); ctx.lineTo(w - 12, y); ctx.stroke();
+      }
+
+      // Axes
+      const padL = 32, padB = h - 24, padT = 16, padR = w - 14;
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT);
+      ctx.lineTo(padL, padB);
+      ctx.lineTo(padR, padB);
+      ctx.stroke();
+
+      const plotW = padR - padL;
+      const plotH = padB - padT;
+
+      if (activeGraphType === 'photosynthesis') {
+        // Bell / Saturation Conversion Curve (matching Screen 3)
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const t = i / 100;
+          const px = padL + t * plotW;
+          const val = Math.exp(-Math.pow((t - 0.42) / 0.24, 2)) * 0.82 + 0.1;
+          const py = padB - val * plotH;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = '#0284C7';
+        ctx.lineWidth = 2.8;
+        ctx.stroke();
+
+        // Fill under curve
+        ctx.lineTo(padR, padB);
+        ctx.lineTo(padL, padB);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(14, 165, 233, 0.16)';
+        ctx.fill();
+
+        // Highlight Peak Marker
+        const peakX = padL + 0.42 * plotW;
+        const peakY = padB - 0.92 * plotH;
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = '#EF4444';
+        ctx.beginPath();
+        ctx.moveTo(peakX, peakY);
+        ctx.lineTo(peakX, padB);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#0F172A';
+        ctx.font = '600 10px Inter';
+        ctx.fillText('Peak Efficiency', peakX - 28, peakY - 5);
+        ctx.fillText('Light Wavelength / Intensity', padL + plotW * 0.3, h - 7);
+      } else if (activeGraphType === 'neural') {
+        // Exponential Decay Loss Curve
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const t = i / 100;
+          const px = padL + t * plotW;
+          const val = 0.85 * Math.exp(-3.4 * t) + 0.08;
+          const py = padB - val * plotH;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = '#059669';
+        ctx.lineWidth = 2.8;
+        ctx.stroke();
+
+        ctx.fillStyle = '#0F172A';
+        ctx.font = '600 10px Inter';
+        ctx.fillText('Training Epochs →', padL + plotW * 0.38, h - 7);
+      } else if (activeGraphType === 'custom' && customGraphConfig) {
+        // Custom Quadratic / Polynomial Curve
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const t = i / 100;
+          const xNorm = (t - 0.5) * 2;
+          const px = padL + t * plotW;
+          const val = Math.min(0.95, Math.max(0.05, xNorm * xNorm * 0.8 + 0.1));
+          const py = padB - val * plotH;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = '#7C3AED';
+        ctx.lineWidth = 2.8;
+        ctx.stroke();
+
+        ctx.fillStyle = '#0F172A';
+        ctx.font = '600 10px Inter';
+        ctx.fillText(customGraphConfig.label || 'f(x) Plot', padL + 10, padT + 12);
+      } else {
+        // Quantum Sine Wave Function (matching Screen 4)
+        const midY = padT + plotH * 0.5;
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padL, midY); ctx.lineTo(padR, midY); ctx.stroke();
+
+        ctx.beginPath();
+        for (let i = 0; i <= 120; i++) {
+          const t = i / 120;
+          const px = padL + t * plotW;
+          const py = midY - Math.sin(t * Math.PI * 5) * (plotH * 0.38);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = '#2563EB';
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+
+        // Vertical Shading Bars inside wave (Screen 4 detail)
+        ctx.strokeStyle = 'rgba(37, 99, 235, 0.25)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i <= 60; i++) {
+          const t = i / 60;
+          const px = padL + t * plotW;
+          const py = midY - Math.sin(t * Math.PI * 5) * (plotH * 0.38);
+          ctx.beginPath(); ctx.moveTo(px, midY); ctx.lineTo(px, py); ctx.stroke();
+        }
+
+        ctx.fillStyle = '#0F172A';
+        ctx.font = '600 10px Inter';
+        ctx.fillText('Position x (nm)', padL + plotW * 0.38, h - 7);
+      }
+
+      // Draw User Freehand Ink Annotations
+      ctx.strokeStyle = '#E11D48';
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = 'round';
+      userInkStrokes.forEach(stroke => {
+        if (stroke.length < 2) return;
+        ctx.beginPath();
+        ctx.moveTo(stroke[0].x, stroke[0].y);
+        for (let i = 1; i < stroke.length; i++) ctx.lineTo(stroke[i].x, stroke[i].y);
+        ctx.stroke();
+      });
+    }
+
+    function initWhiteboardDrawing() {
+      const canvas = document.getElementById('whiteboardCanvas');
+      if (!canvas) return;
+
+      const getCoords = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      };
+
+      const startDraw = (e) => {
+        isDrawingInk = true;
+        currentInkPath = [getCoords(e)];
+        userInkStrokes.push(currentInkPath);
+      };
+
+      const moveDraw = (e) => {
+        if (!isDrawingInk) return;
+        e.preventDefault();
+        currentInkPath.push(getCoords(e));
+        drawWhiteboardScene();
+      };
+
+      const endDraw = () => { isDrawingInk = false; };
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      window.addEventListener('touchend', endDraw);
+    }
+
+    async function sendClassroomQuestion() {
+      const input = document.getElementById('classroomInput');
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = '';
+
+      const log = document.getElementById('classroomMiniLog');
+      log.innerHTML += `<div class="text-xs bg-white/75 rounded-xl p-2 text-slate-900"><strong>You:</strong> ${q}</div>`;
+      log.scrollTop = log.scrollHeight;
+
+      const lower = q.toLowerCase();
+      if (lower.includes('photosynthesis')) {
+        renderWhiteboardPreset('photosynthesis');
+      } else if (lower.includes('quadratic') || lower.includes('parabola') || lower.includes('graph')) {
+        activeGraphType = 'custom';
+        customGraphConfig = { label: q };
+        document.getElementById('whiteboardHeaderTitle').textContent = `Modern AI Digital Whiteboard — ${q}`;
+        document.getElementById('whiteboardCodeBlock').textContent = `f(x) = ax² + bx + c\nVertex: (-b/2a, f(-b/2a))\nPlotted dynamically on board`;
+        drawWhiteboardScene();
+      }
+
+      const reply = await callGeminiAPI(
+        q,
+        `You are ${selectedTeacher.name} teaching live on an interactive digital whiteboard. Respond in 2 concise, spoken-friendly sentences explaining the visual concept on the board.`
+      );
+
+      document.getElementById('classroomAvatarCaption').textContent = reply;
+      log.innerHTML += `<div class="text-xs bg-slate-900/85 text-white rounded-xl p-2"><strong>${selectedTeacher.name}:</strong> ${reply}</div>`;
+      log.scrollTop = log.scrollHeight;
+      speakText(reply);
+    }
+
+    // =========================================================================
+    // 7. CHOOSE YOUR AI TEACHER PAGE (Screen 9)
+    // =========================================================================
+    let currentAgeFilter = '18-35';
+
+    function filterTeachersByAge(age, btnEl) {
+      currentAgeFilter = age;
+      document.querySelectorAll('.age-pill').forEach(b => {
+        b.className = 'age-pill px-4 py-1.5 rounded-xl text-xs font-semibold bg-white/25 text-white hover:bg-white/40 transition-all';
+      });
+      if (btnEl) {
+        btnEl.className = 'age-pill px-4 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-900 shadow-md transition-all';
+      }
+      renderTeacherSelector();
+    }
+
+    function renderTeacherSelector() {
+      const featured = document.getElementById('featuredTeacherCard');
+      featured.innerHTML = `
+        <div class="w-40 h-40 rounded-3xl overflow-hidden shadow-lg border-2 border-white mb-4">
+          ${getTeacherAvatarSVG(selectedTeacher)}
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold text-white mb-3">${selectedTeacher.name}</h2>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-left text-xs mb-5 bg-white/15 rounded-2xl p-3">
+            <span class="text-white/80 font-medium">Teaching Style</span>
+            <span class="text-white font-semibold">${selectedTeacher.style}</span>
+            <span class="text-white/80 font-medium">Language</span>
+            <span class="text-white font-semibold">${selectedTeacher.language}</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 w-full">
+          <button onclick="previewTeacherVoice('${selectedTeacher.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-white/25 hover:bg-white/35 text-white text-xs font-semibold flex items-center justify-center gap-1.5">
+            <span>💬 Preview ${selectedTeacher.name.split(' ')[0]}</span>
+          </button>
+          <button onclick="confirmTeacherSelection()" class="flex-1 btn-white-pill py-2.5 px-3 rounded-xl text-xs font-bold">
+            Selected ✓
+          </button>
+        </div>
+      `;
+
+      const grid = document.getElementById('teacherCardsGrid');
+      const others = TEACHERS.filter(t => t.id !== selectedTeacher.id);
+      grid.innerHTML = others.map(t => `
+        <div class="glass-card rounded-2xl p-4 flex flex-col justify-between text-left">
+          <div class="flex items-start gap-3 mb-3">
+            <div class="w-14 h-14 rounded-xl overflow-hidden border border-white shrink-0">
+              ${getTeacherAvatarSVG(t)}
+            </div>
+            <div>
+              <div class="font-bold text-base text-white">${t.name}</div>
+              <div class="text-[11px] text-white/85 leading-snug">${t.bio}</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1 text-[11px] mb-3">
+            <span class="text-white/75">Teaching Style</span>
+            <span class="text-white font-semibold">${t.style}</span>
+            <span class="text-white/75">Language</span>
+            <span class="text-white font-semibold">${t.language}</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="previewTeacherVoice('${t.id}')" class="flex-1 py-1.5 px-2.5 rounded-xl bg-white/20 hover:bg-white/35 text-white text-[11px] font-semibold">
+              🔍 Preview ${t.name.split(' ')[0]}
+            </button>
+            <button onclick="selectTeacherById('${t.id}')" class="flex-1 btn-white-pill py-1.5 px-2.5 rounded-xl text-[11px] font-bold">
+              Select ${t.name.split(' ')[0]}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectTeacherById(id) {
+      const found = TEACHERS.find(t => t.id === id);
+      if (!found) return;
+      selectedTeacher = found;
+      syncActiveTeacherUI();
+      renderTeacherSelector();
+      showToast(`Selected AI Teacher: ${found.name}`);
+    }
+
+    function previewTeacherVoice(id) {
+      const t = TEACHERS.find(x => x.id === id) || selectedTeacher;
+      showToast(`🎙️ ${t.name}: "${t.intro}"`);
+      speakText(t.intro);
+    }
+
+    function confirmTeacherSelection() {
+      syncActiveTeacherUI();
+      navigateTo('chat');
+      showToast(`${selectedTeacher.name} is now your active AI Guide!`);
+    }
+
+    function syncActiveTeacherUI() {
+      document.getElementById('heroTeacherAvatar').innerHTML = getTeacherAvatarSVG(selectedTeacher);
+      document.getElementById('sidebarTeacherBadge').textContent = selectedTeacher.name;
+      document.getElementById('headerActiveTeacher').textContent = selectedTeacher.name;
+      document.getElementById('optVoiceTeacher').textContent = `Teacher ${selectedTeacher.name}`;
+      const studioAv = document.getElementById('studioTeacherAvatar');
+      if (studioAv) studioAv.innerHTML = getTeacherAvatarSVG(selectedTeacher);
+    }
+
+    // =========================================================================
+    // 8. COURSE CREATION STUDIO & GENERATION PIPELINE (Screens 5 & 6)
+    // =========================================================================
+    function renderCourseBlueprint() {
+      syncActiveTeacherUI();
+      const tree = document.getElementById('courseBlueprintTree');
+      tree.innerHTML = blueprintModules.map(mod => `
+        <div class="bg-white/25 rounded-2xl p-4 border border-white/40 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm text-slate-900">⋮⋮ ${mod.title}</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-white/60 text-slate-700 font-semibold">${mod.chapters.length} Chapters</span>
+          </div>
+          <div class="space-y-2.5 pl-2">
+            ${mod.chapters.map((ch, idx) => `
+              <div class="bg-white/40 rounded-xl p-3 border border-white/50">
+                <div class="font-semibold text-xs sm:text-sm text-slate-900 mb-2">⋮⋮ ${ch.title}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <button onclick="openClassroom('${ch.title.replace(/'/g, '')}')" class="bg-white/75 hover:bg-white rounded-xl p-2 text-left text-xs font-medium text-slate-800 flex items-center gap-2">
+                    <span>📋</span><span class="truncate">${ch.lesson}</span>
+                  </button>
+                  <button onclick="openChapterNotesModal(${idx})" class="bg-white/75 hover:bg-white rounded-xl p-2 text-left text-xs font-medium text-slate-800 flex items-center gap-2">
+                    <span>📝</span><span>Notes</span>
+                  </button>
+                  <button onclick="showToast('Linked Reference: Quantum Mechanics Textbook.pdf')" class="bg-white/75 hover:bg-white rounded-xl p-2 text-left text-xs font-medium text-slate-800 flex items-center gap-2">
+                    <span>📘</span><span>Reference</span>
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addNewBlueprintChapter() {
+      const num = blueprintModules[0].chapters.length + 1;
+      blueprintModules[0].chapters.push({
+        id: 'ch' + Date.now(),
+        title: `Chapter 1.${num}: Quantum Entanglement & Bell States`,
+        lesson: `Lesson 1.${num}.1: Non-local Correlations`,
+        notes: 'Entangled qubits share a joint quantum state across arbitrary distances.'
+      });
+      renderCourseBlueprint();
+      showToast(`Added Chapter 1.${num} to blueprint!`);
+    }
+
+    async function aiGenerateBlueprintOutline() {
+      const topic = document.getElementById('courseTitleInput').value.trim() || 'Modern Artificial Intelligence';
+      showToast(`✨ Generating AI Blueprint for "${topic}"...`);
+
+      blueprintModules = [{
+        id: 'm1',
+        title: `Module 1: Core Foundations of ${topic}`,
+        chapters: [
+          { id: 'c1', title: `Chapter 1.1: First Principles of ${topic}`, lesson: 'Lesson 1.1.1: Core Intuition & Models', notes: `Foundational principles and historical breakthroughs in ${topic}.` },
+          { id: 'c2', title: `Chapter 1.2: Mathematical & Visual Frameworks`, lesson: 'Lesson 1.2.1: Live Whiteboard Graphs', notes: `Interactive mathematical curves and visual proofs for ${topic}.` },
+          { id: 'c3', title: `Chapter 1.3: Real-World Applications & Lab`, lesson: 'Lesson 1.3.1: Practical Case Studies', notes: `Hands-on implementation and applied exercises in ${topic}.` }
+        ]
+      }];
+
+      document.getElementById('studioAssistantBubble').innerHTML =
+        `<strong>Factum AI Teacher:</strong> I generated a 3-chapter interactive blueprint for <strong>${topic}</strong> complete with whiteboard graphs and voice narration!`;
+      renderCourseBlueprint();
+    }
+
+    function openChapterNotesModal(idx) {
+      const ch = blueprintModules[0].chapters[idx];
+      openModal(`
+        <h3 class="text-lg font-bold text-slate-900 mb-1">${ch.title}</h3>
+        <p class="text-xs text-slate-500 mb-3">Edit lesson notes for AI Teacher script generation</p>
+        <textarea id="modalNotesTextarea" rows="4" class="w-full p-3 rounded-2xl bg-slate-100 border border-slate-200 text-xs text-slate-800 focus:outline-none mb-4">${ch.notes}</textarea>
+        <div class="flex justify-end gap-2">
+          <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-semibold text-slate-700">Cancel</button>
+          <button onclick="saveChapterNotes(${idx})" class="btn-charcoal px-5 py-2 rounded-xl text-xs font-semibold">Save Notes</button>
+        </div>
+      `);
+    }
+
+    function saveChapterNotes(idx) {
+      blueprintModules[0].chapters[idx].notes = document.getElementById('modalNotesTextarea').value;
+      closeModal();
+      showToast('Lesson notes saved!');
+    }
+
+    // Course Generation Pipeline Timer (Screen 6)
+    let generationInterval = null;
+    let genProgress = 15;
+    let isGenPaused = false;
+
+    function startCourseGeneration() {
+      genProgress = 18;
+      isGenPaused = false;
+      document.getElementById('genPauseBtn').textContent = 'Pause';
+      navigateTo('generating');
+      updateGenerationUI();
+
+      clearInterval(generationInterval);
+      generationInterval = setInterval(() => {
+        if (isGenPaused) return;
+        genProgress += 7;
+        if (genProgress >= 100) {
+          genProgress = 100;
+          updateGenerationUI();
+          clearInterval(generationInterval);
+          setTimeout(() => finalizeGeneratedCourse(), 650);
+        } else {
+          updateGenerationUI();
+        }
+      }, 650);
+    }
+
+    function toggleGenerationPause() {
+      isGenPaused = !isGenPaused;
+      document.getElementById('genPauseBtn').textContent = isGenPaused ? 'Resume' : 'Pause';
+      showToast(isGenPaused ? 'Course generation paused' : 'Course generation resumed');
+    }
+
+    function cancelGeneration() {
+      clearInterval(generationInterval);
+      navigateTo('create-course');
+      showToast('Generation cancelled');
+    }
+
+    function completeGenerationImmediately() {
+      clearInterval(generationInterval);
+      genProgress = 100;
+      updateGenerationUI();
+      setTimeout(() => finalizeGeneratedCourse(), 350);
+    }
+
+    function updateGenerationUI() {
+      const steps = [
+        { name: 'Research', sub: 'Processing references & syllabus', threshold: 15 },
+        { name: 'Script Writing', sub: 'Writing teacher explanation & board cues', threshold: 35 },
+        { name: 'Audio Generation', sub: `Synthesizing ${selectedTeacher.name} voiceover`, threshold: 55 },
+        { name: 'Video Generation', sub: 'Rendering whiteboard animations & graphs', threshold: 75 },
+        { name: 'Review', sub: 'Verifying equations & captions', threshold: 90 },
+        { name: 'Completed', sub: 'Ready in Generated Courses', threshold: 100 }
+      ];
+
+      document.getElementById('generationStepsList').innerHTML = steps.map(s => {
+        const done = genProgress >= s.threshold;
+        const active = !done && genProgress >= (s.threshold - 20);
+        return `
+          <div class="flex items-center gap-3">
+            <div class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+              done ? 'bg-emerald-500 text-white shadow-sm' : active ? 'bg-sky-400 text-white animate-pulse' : 'bg-white/30 text-white/70'
+            }">
+              ${done ? '✓' : active ? '•' : ''}
+            </div>
+            <div>
+              <div class="text-xs sm:text-sm font-bold ${done || active ? 'text-slate-900' : 'text-slate-700/75'}">${s.name}</div>
+              <div class="text-[11px] text-slate-700">${done ? 'Completed' : active ? s.sub : 'Pending'}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('overallProgressText').textContent = `Overall Course Progress: ${genProgress}%`;
+      document.getElementById('genProgressPercent').textContent = `${genProgress}%`;
+      const offset = 251.2 - (251.2 * genProgress) / 100;
+      document.getElementById('genProgressCircle').style.strokeDashoffset = offset;
+
+      const s1 = Math.min(100, genProgress * 2);
+      const s2 = Math.min(100, Math.max(10, Math.round(genProgress * 1.2)));
+      const s3 = Math.min(100, Math.max(0, genProgress - 10));
+      document.getElementById('subBar1Pct').textContent = `${s1}%`;
+      document.getElementById('subBar1Fill').style.width = `${s1}%`;
+      document.getElementById('subBar2Pct').textContent = `${s2}%`;
+      document.getElementById('subBar2Fill').style.width = `${s2}%`;
+      document.getElementById('subBar3Pct').textContent = `${s3}%`;
+      document.getElementById('subBar3Fill').style.width = `${s3}%`;
+
+      const rem = Math.max(0, Math.ceil((100 - genProgress) * 0.12));
+      document.getElementById('genEstTimeLabel').textContent = `Estimated Time: 00:${rem < 10 ? '0' + rem : rem} remaining`;
+    }
+
+    function sendGenerationCommand() {
+      const inp = document.getElementById('genCommandInput');
+      const cmd = inp.value.trim();
+      if (!cmd) return;
+      inp.value = '';
+      document.getElementById('genCommandReply').innerHTML =
+        `<strong>Factum AI Teacher:</strong> Command received ("${cmd}"). Updating chapter visuals and voice pacing in real time!`;
+      showToast('Live command applied to course pipeline');
+    }
+
+    function finalizeGeneratedCourse() {
+      const title = document.getElementById('courseTitleInput').value.trim() || 'Custom AI Masterclass';
+      const newCourse = {
+        id: 'course-' + Date.now(),
+        title,
+        subject: 'AI & Science',
+        chaptersCount: blueprintModules[0].chapters.length,
+        videosCount: blueprintModules[0].chapters.length * 4,
+        progress: 100,
+        updated: 'Just now',
+        status: 'Completed',
+        accent: 'indigo',
+        chapters: blueprintModules[0].chapters.map(c => ({
+          title: c.title,
+          status: 'Completed, 100%',
+          pct: 100
+        }))
+      };
+      generatedCourses.unshift(newCourse);
+      selectedCourseId = newCourse.id;
+      selectedCourseTitle = newCourse.title;
+      document.getElementById('courseCountBadge').textContent = generatedCourses.length;
+      navigateTo('courses');
+      showToast(`🎉 "${title}" generated and ready!`);
+    }
+
+    // =========================================================================
+    // 9. GENERATED COURSES LIBRARY & INTERACTIVE PLAYER (Screens 7 & 8)
+    // =========================================================================
+    function renderGeneratedCourses() {
+      const q = (document.getElementById('courseSearchInput')?.value || '').toLowerCase();
+      const filtered = generatedCourses.filter(c => c.title.toLowerCase().includes(q) || c.subject.toLowerCase().includes(q));
+      const container = document.getElementById('generatedCoursesContainer');
+
+      container.innerHTML = filtered.map(c => {
+        const isSelected = c.id === selectedCourseId;
+        return `
+          <div onclick="selectCourseCard('${c.id}')"
+            class="glass-panel rounded-3xl p-4 cursor-pointer transition-all ${isSelected ? 'ring-2 ring-slate-900 bg-white/40' : 'hover:bg-white/30'}">
+            <div class="flex items-start gap-3 mb-3">
+              <div class="w-16 h-16 rounded-2xl bg-[#0F1722] flex items-center justify-center shrink-0 shadow-md">
+                <svg class="w-10 h-10 text-sky-400" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M4 32 Q18 8, 32 32 T60 32" stroke="#38BDF8"/>
+                  <path d="M4 32 Q18 56, 32 32 T60 32" stroke="#F59E0B" stroke-opacity="0.8"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-bold text-sm sm:text-base text-slate-900 leading-snug">${c.title}</h3>
+                <div class="text-[11px] text-slate-700 mt-0.5">${c.subject} | Chapters: ${c.chaptersCount} | Videos: ${c.videosCount}</div>
+                <div class="text-[11px] text-slate-700">Progress: <strong>${c.progress}%</strong> | Updated: ${c.updated}</div>
+                <div class="text-[11px] mt-0.5">
+                  Completion Status: <span class="font-bold ${c.status === 'Completed' ? 'text-emerald-800' : 'text-amber-800'}">${c.status}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Expandable Chapter Progress Accordions (Screen 7) -->
+            <div class="space-y-2 mt-2">
+              ${c.chapters.map(ch => `
+                <div class="bg-white/45 rounded-xl p-2.5 border border-white/50">
+                  <div class="flex items-center justify-between text-xs font-semibold text-slate-900 mb-1">
+                    <span class="truncate pr-2">⌄ ${ch.title}</span>
+                    <span class="text-[10px] shrink-0 ${ch.pct === 100 ? 'text-emerald-800' : 'text-slate-700'}">${ch.status}</span>
+                  </div>
+                  <div class="h-1.5 bg-slate-300/60 rounded-full overflow-hidden">
+                    <div class="h-full ${ch.pct === 100 ? 'bg-emerald-600' : 'bg-slate-800'} rounded-full" style="width:${ch.pct}%"></div>
+                  </div>
+                  ${ch.sub ? `
+                    <div class="mt-2 space-y-1 pl-2">
+                      ${ch.sub.map(s => `
+                        <button onclick="event.stopPropagation(); playCourseSubLesson('${s}')"
+                          class="w-full text-left text-[11px] px-2.5 py-1 rounded-lg bg-white/80 hover:bg-white font-medium text-slate-800 flex items-center justify-between">
+                          <span>▶ ${s}</span>
+                        </button>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectCourseCard(id) {
+      selectedCourseId = id;
+      const found = generatedCourses.find(c => c.id === id);
+      if (found) {
+        selectedCourseTitle = found.title;
+        document.getElementById('courseAssistantHeader').textContent = `Chat Assistant: ${found.title.split(':')[0]}`;
+        document.getElementById('activePlayerLessonTitle').textContent = `${found.title} — Lesson Overview`;
+      }
+      renderGeneratedCourses();
+    }
+
+    function playCourseSubLesson(title) {
+      document.getElementById('activePlayerLessonTitle').textContent = title;
+      isCourseVideoPlaying = true;
+      document.getElementById('coursePlayerPlayBtn').textContent = '⏸';
+      showToast(`Playing ${title}`);
+    }
+
+    function toggleCourseVideoPlayback() {
+      isCourseVideoPlaying = !isCourseVideoPlaying;
+      document.getElementById('coursePlayerPlayBtn').textContent = isCourseVideoPlaying ? '⏸' : '▶';
+    }
+
+    function startCoursePlayerPreviewLoop() {
+      const canvas = document.getElementById('coursePlayerCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      function drawFrame() {
+        if (document.getElementById('view-courses').classList.contains('hidden')) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = rect.width || 360;
+        canvas.height = rect.height || 200;
+
+        ctx.fillStyle = '#0D131A';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Animated Quantum Wave Visual in Player
+        const midY = canvas.height / 2;
+        ctx.beginPath();
+        for (let x = 0; x < canvas.width; x += 4) {
+          const norm = x / canvas.width;
+          const env = Math.sin(norm * Math.PI);
+          const y = midY + Math.sin(norm * 18 + courseVideoTick) * 42 * env;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = '#38BDF8';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        if (isCourseVideoPlaying) courseVideoTick += 0.08;
+        requestAnimationFrame(drawFrame);
+      }
+      requestAnimationFrame(drawFrame);
+    }
+
+    function speakCourseLessonSummary() {
+      speakText(`Now playing ${selectedCourseTitle}. Notice the wave interference pattern plotted on the digital whiteboard.`);
+    }
+
+    function downloadCourseAsset(type) {
+      const course = generatedCourses.find(c => c.id === selectedCourseId) || generatedCourses[0];
+      const content = `FACTUM AI — COURSE STUDY GUIDE\nCourse: ${course.title}\nAI Teacher: ${selectedTeacher.name} (${selectedTeacher.style})\nStatus: ${course.status} (${course.progress}%)\n\nChapters:\n${course.chapters.map(ch => `- ${ch.title}: ${ch.status}`).join('\n')}\n\nGenerated by Factum AI Personalized Learning Platform.`;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${course.title.replace(/[^a-z0-9]/gi, '_')}_${type.toUpperCase()}_Summary.txt`;
+      a.click();
+      showToast(`Downloaded ${type.toUpperCase()} study package!`);
+    }
+
+    function regenerateSelectedCourse() {
+      showToast(`🔄 Regenerating chapters for "${selectedCourseTitle}" with fresh whiteboard diagrams...`);
+    }
+
+    function duplicateSelectedCourse() {
+      const orig = generatedCourses.find(c => c.id === selectedCourseId);
+      if (!orig) return;
+      const copy = { ...orig, id: 'course-' + Date.now(), title: orig.title + ' (Copy)', updated: 'Just now' };
+      generatedCourses.unshift(copy);
+      document.getElementById('courseCountBadge').textContent = generatedCourses.length;
+      renderGeneratedCourses();
+      showToast('Course duplicated!');
+    }
+
+    function shareSelectedCourse() {
+      const dummy = document.createElement('input');
+      document.body.appendChild(dummy);
+      dummy.value = `https://factum.ai/courses/${selectedCourseId}`;
+      dummy.select();
+      document.execCommand('copy');
+      document.body.removeChild(dummy);
+      showToast('Course share link copied to clipboard!');
+    }
+
+    function deleteSelectedCourse() {
+      if (generatedCourses.length <= 1) {
+        showToast('At least one course must remain in your library.');
+        return;
+      }
+      generatedCourses = generatedCourses.filter(c => c.id !== selectedCourseId);
+      selectedCourseId = generatedCourses[0].id;
+      selectedCourseTitle = generatedCourses[0].title;
+      document.getElementById('courseCountBadge').textContent = generatedCourses.length;
+      renderGeneratedCourses();
+      showToast('Course deleted from library');
+    }
+
+    async function sendCourseAssistantMsg() {
+      const inp = document.getElementById('courseAssistantInput');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = '';
+
+      const box = document.getElementById('courseAssistantMessages');
+      box.innerHTML += `<div><strong>User:</strong> ${txt}</div>`;
+      box.scrollTop = box.scrollHeight;
+
+      const reply = await callGeminiAPI(
+        txt,
+        `You are Factum AI Course Assistant managing "${selectedCourseTitle}". Reply concisely confirming how you updated the course modules or visual examples.`
+      );
+
+      box.innerHTML += `<div><strong>Factum AI:</strong> ${reply}</div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // =========================================================================
+    // 10. MODALS (Upgrade, User Profile, Memory)
+    // =========================================================================
+    function openModal(innerHtml) {
+      document.getElementById('globalModalCard').innerHTML = innerHtml;
+      document.getElementById('globalModalBackdrop').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('globalModalBackdrop').classList.add('hidden');
+    }
+
+    function openUpgradeModal() {
+      openModal(`
+        <div class="flex justify-between items-center mb-3">
+          <span class="px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-bold">FACTUM AI PRO</span>
+          <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+        </div>
+        <h3 class="text-xl font-bold text-slate-900 mb-1">Unlock Unlimited AI Teachers & 4K Courses</h3>
+        <p class="text-xs text-slate-600 mb-4">Real-time interactive whiteboards, unlimited PDF/Video uploads, and custom voice cloning.</p>
+        <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200 mb-4 space-y-2 text-xs text-slate-800">
+          <div>✓ Unlimited Live Video Avatar & Whiteboard Sessions</div>
+          <div>✓ Full Multimodal Analysis (PDF, Video, Code, Images)</div>
+          <div>✓ Instant Multi-Chapter Course Generation & Export</div>
+        </div>
+        <button onclick="closeModal(); showToast('🎉 Factum AI Pro Trial Activated!')" class="btn-charcoal w-full py-3 rounded-xl text-sm font-semibold">
+          Activate Pro Workspace
+        </button>
+      `);
+    }
+
+    function openProfileModal() {
+      openModal(`
+        <div class="flex justify-between items-center mb-3">
+          <h3 class="text-lg font-bold text-slate-900">Scholar Profile & Preferences</h3>
+          <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+        </div>
+        <div class="space-y-3 mb-4">
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Display Name</label>
+            <input id="profileNameInput" type="text" value="Alex Mercer" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 text-sm text-slate-900 focus:outline-none" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Preferred Learning Focus</label>
+            <input type="text" value="Quantum Physics, Biology & AI Engineering" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 text-sm text-slate-900 focus:outline-none" />
+          </div>
+        </div>
+        <button onclick="saveProfileName()" class="btn-charcoal w-full py-2.5 rounded-xl text-sm font-semibold">Save Profile</button>
+      `);
+    }
+
+    function saveProfileName() {
+      const val = document.getElementById('profileNameInput').value.trim() || 'User Profile / Login';
+      document.getElementById('userProfileName').textContent = val;
+      closeModal();
+      showToast(`Signed in as ${val}`);
+    }
+
+    function openMemoryModal() {
+      openModal(`
+        <div class="flex justify-between items-center mb-3">
+          <h3 class="text-lg font-bold text-slate-900">Factum AI Knowledge Memory</h3>
+          <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+        </div>
+        <p class="text-xs text-slate-600 mb-3">Documents and visual concepts retained across your sessions:</p>
+        <div class="space-y-2 text-xs mb-4">
+          <div class="p-3 rounded-xl bg-slate-100 flex justify-between"><span>📄 Chapter 6 - Photosynthesis.pdf</span><span class="text-emerald-700 font-semibold">Indexed</span></div>
+          <div class="p-3 rounded-xl bg-slate-100 flex justify-between"><span>📈 Quantum Wave Function ψ(x)</span><span class="text-emerald-700 font-semibold">Indexed</span></div>
+          <div class="p-3 rounded-xl bg-slate-100 flex justify-between"><span>🎓 Preferred Guide: ${selectedTeacher.name}</span><span class="text-slate-600 font-semibold">Active</span></div>
+        </div>
+        <button onclick="closeModal()" class="btn-charcoal w-full py-2.5 rounded-xl text-xs font-semibold">Done</button>
+      `);
+    }
+
+    // =========================================================================
+    // 11. INITIALIZATION ON WINDOW LOAD
+    // =========================================================================
+    window.addEventListener('resize', () => {
+      if (!document.getElementById('view-classroom').classList.contains('hidden')) {
+        resizeWhiteboardCanvas();
+        drawWhiteboardScene();
+      }
+    });
+
+    window.onload = function () {
+      syncActiveTeacherUI();
+      renderRecentChats();
+      initWhiteboardDrawing();
+    };
+  </script>
+</body>
+</html>
